@@ -34,6 +34,9 @@ lazy.setup(flatten_plugin_list(
 		require("user.plugins.todo"),
 		require("user.plugins.bqf"),
 		{
+			"HakonHarnes/img-clip.nvim", config = true,
+		},
+		{
 			"stevenctl/bookchoy.nvim",
 			config = true,
 			dependencies = { "kkharji/sqlite.lua" },
@@ -62,7 +65,7 @@ lazy.setup(flatten_plugin_list(
 				git = { enabled = true },
 				gitbrowse = { enabled = true },
 				gh = { enabled = true },
-				image = { enabled = true },
+				image = { enabled = true, doc={ max_width = 20, max_height = 40  }},
 				indent = { enabled = true },
 				input = { enabled = true },
 				picker = {
