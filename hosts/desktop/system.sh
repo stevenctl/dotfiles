@@ -2,9 +2,11 @@
 # Root-owned config for the desktop. Run as root by bootstrap.sh.
 set -euo pipefail
 
-# Wayland compositors can hold ~1 GiB of VRAM on NVIDIA unless the driver is
-# told not to keep freed buffers around (documented for niri:
-# https://github.com/YaLTeR/niri/wiki/Nvidia; applied to mango untested).
+# NVIDIA's driver keeps freed OpenGL buffers in a per-process pool, which can
+# leave a compositor holding ~1 GiB of VRAM. This caps the pool for the mango
+# process. The fix is documented by niri (https://niri-wm.github.io/niri/Nvidia.html)
+# and reported for wlroots compositors generally; check it took effect with
+# `nvidia-smi` (mango should sit near 100 MiB, not 1 GiB).
 install -Dm644 /dev/stdin /etc/nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json <<'JSON'
 {
     "rules": [

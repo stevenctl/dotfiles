@@ -1,4 +1,4 @@
-# Archived: the Manjaro/i3 setup.
+# The X11 fallback: the old Manjaro/i3 setup, with i3's own bar.
 - defaults:
     link:
       create: true
@@ -10,9 +10,6 @@
     ~/.config/i3/config: desktops/i3/i3.conf
     ~/.i3/config: desktops/i3/i3.conf
     ~/.config/rofi/config.rasi: desktops/i3/rofi.rasi
-    ~/.config/polybar/config: desktops/i3/polybar.ini
-    ~/.i3/polybar.sh: desktops/i3/polybar.sh
-    ~/.i3/nvidia-smi-polybar.sh: desktops/i3/nvidia-smi-polybar.sh
     # multi-monitor control (mon) + workspace placement (i3-resnap)
     ~/.i3/mon: desktops/i3/mon
     ~/.i3/i3-resnap: desktops/i3/i3-resnap

@@ -14,8 +14,7 @@ nvim/        neovim config and the tools it shells out to
 dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
 desktops/    mango/ (compositor), noctalia/ (shell);
-             i3/ (X11 fallback, not yet updated), yabai/ (macOS)
-session/     standalone launcher/lock/notifications for a bare compositor
+             i3/ (X11 fallback, not yet updated)
 hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
 bootstrap/   archinstall config, first-boot script, VM test harness
 ```

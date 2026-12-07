@@ -1,2 +1,2 @@
 [arch]
-packages = ["i3-wm", "rofi", "polybar", "picom", "python-pywal"]
+packages = ["i3-wm", "i3status", "rofi", "picom", "python-pywal"]
