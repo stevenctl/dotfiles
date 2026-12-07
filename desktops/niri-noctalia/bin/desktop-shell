@@ -8,6 +8,7 @@
 #   desktop-shell <action> [arg]   launcher control settings bar lock
 #                                  volume-up volume-down volume-mute
 #                                  brightness-up brightness-down wallpaper <file>
+#   desktop-shell pick [prompt]    choose one line from stdin, dmenu-style
 set -euo pipefail
 choice_file="${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/shell"
 
@@ -30,6 +31,12 @@ case "$cmd" in
     command -v dms >/dev/null && dms kill >/dev/null 2>&1 || true
     sleep 1
     setsid -f "$0" start >/dev/null 2>&1 </dev/null
+    ;;
+  pick)
+    case "$(which_shell)" in
+      dux) exec dms dmenu -p "${1:-}" ;;
+      *)   exec noctalia dmenu -p "${1:-}" ;;
+    esac
     ;;
   *)
     if [[ "$(which_shell)" == dux ]]; then

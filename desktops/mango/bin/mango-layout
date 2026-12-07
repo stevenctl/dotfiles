@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Pick a layout for the current workspace from a menu.
+set -euo pipefail
+names="$(mmsg get layouts | jq -r '.. | objects | .name? // empty' | sort -u)"
+[[ -n "$names" ]] || names="$(printf '%s\n' scroller dwindle tile grid monocle deck center_tile right_tile vertical_tile fair vertical_scroller vertical_grid vertical_deck vertical_fair)"
+choice="$(printf '%s\n' "$names" | "$HOME/.local/bin/desktop-shell" pick "Layout")" || exit 0
+[[ -n "$choice" ]] && mmsg dispatch "setlayout,$choice"

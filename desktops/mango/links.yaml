@@ -7,6 +7,7 @@
 - link:
     ~/.config/mango/config.conf: desktops/mango/config.conf
     ~/.local/bin/mango-screenshot: desktops/mango/bin/mango-screenshot
+    ~/.local/bin/mango-layout: desktops/mango/bin/mango-layout
 
 - shell:
     # the config sources this; Noctalia overwrites it with the real palette
