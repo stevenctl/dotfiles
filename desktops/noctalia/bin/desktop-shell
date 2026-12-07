@@ -1,108 +1,29 @@
 #!/usr/bin/env bash
-# One front door for the desktop shell (bar, launcher, lock, OSD), so the
-# compositor configs don't care whether Noctalia or Dux is running.
+# The one place compositor keybinds and scripts call the desktop shell
+# (Noctalia: bar, launcher, lock, OSD), so swapping shells means editing this
+# file and nothing else.
 #
-#   desktop-shell start            start the chosen shell (compositor autostart)
-#   desktop-shell use noctalia|dux switch now, and remember the choice
-#   desktop-shell which            print the current choice
-#   desktop-shell theme            point app colours at the current shell's palette
+#   desktop-shell start            start the shell (compositor autostart)
 #   desktop-shell <action> [arg]   launcher control settings bar lock
 #                                  volume-up volume-down volume-mute
 #                                  brightness-up brightness-down wallpaper <file>
 #   desktop-shell pick [prompt]    choose one line from stdin, dmenu-style
 set -euo pipefail
-choice_file="${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/shell"
-
-which_shell() {
-  local s; s="$(cat "$choice_file" 2>/dev/null || true)"
-  [[ "$s" == dux ]] && command -v dms >/dev/null && { echo dux; return; }
-  echo noctalia
-}
-run() { link_theme || true; case "$(which_shell)" in dux) exec dms run ;; *) exec noctalia ;; esac; }
-
-# Each shell writes its own colour files for the apps below. The app configs
-# load Noctalia's first and then a "shell" file; point that at Dux's output
-# when Dux is the active shell, and remove it otherwise.
-link_theme() {
-  local c="${XDG_CONFIG_HOME:-$HOME/.config}" dux=0 f
-  [[ "$(which_shell)" == dux ]] && dux=1
-  over() { # over <link> <target>: override when Dux is active
-    if (( dux )); then mkdir -p "$(dirname "$1")"; ln -sfn "$2" "$1"; else rm -f "$1"; fi
-  }
-  over "$c/mango/shell-colors.conf" "$c/mango/dms/colors.conf"
-  over "$c/kitty/shell-theme.conf"  "$c/kitty/dank-theme.conf"
-  if (( dux )); then echo "theme = dankcolors" > "$c/ghostty/shell-theme"; else rm -f "$c/ghostty/shell-theme"; fi
-  for f in "$c/gtk-3.0/gtk.css" "$c/gtk-4.0/gtk.css"; do
-    [[ -f "$f" ]] || continue
-    sed -i '/@import url("\(noctalia\|dank-colors\)\.css");/d' "$f"
-    if (( dux )); then imp='@import url("dank-colors.css");'; else imp='@import url("noctalia.css");'; fi
-    printf '%s\n%s' "$imp" "$(cat "$f")" > "$f.tmp" && mv "$f.tmp" "$f"
-  done
-  f="$c/fcitx5/conf/classicui.conf"
-  if [[ -f "$f" ]]; then
-    if (( dux )) && [[ -d "${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/themes/dms" ]]; then sed -i 's/^Theme=.*/Theme=dms/' "$f"
-    else sed -i 's/^Theme=.*/Theme=noctalia/' "$f"; fi
-  fi
-  # tell running programs
-  [[ -n "${MANGO_INSTANCE_SIGNATURE:-}" ]] && mmsg dispatch reload_config >/dev/null 2>&1
-  pkill -USR1 -x kitty 2>/dev/null
-  fcitx5-remote -r >/dev/null 2>&1
-  return 0
-}
-
+n() { exec noctalia msg "$@"; }
 cmd="${1:-}"; shift || true
 case "$cmd" in
-  which) which_shell ;;
-  theme) link_theme ;;
-  start) run ;;
-  use)
-    [[ "${1:-}" == noctalia || "${1:-}" == dux ]] || { echo "usage: desktop-shell use noctalia|dux" >&2; exit 2; }
-    [[ "$1" == dux ]] && ! command -v dms >/dev/null && { echo "dux-shell is not installed" >&2; exit 1; }
-    mkdir -p "$(dirname "$choice_file")"; echo "$1" > "$choice_file"
-    pkill -x noctalia 2>/dev/null || true
-    command -v dms >/dev/null && dms kill >/dev/null 2>&1 || true
-    sleep 1
-    setsid -f "$0" start >/dev/null 2>&1 </dev/null
-    ;;
-  pick)
-    case "$(which_shell)" in
-      dux) exec dms dmenu -p "${1:-}" ;;
-      *)   exec noctalia dmenu -p "${1:-}" ;;
-    esac
-    ;;
-  *)
-    if [[ "$(which_shell)" == dux ]]; then
-      d() { exec dms ipc call "$@"; }
-      case "$cmd" in
-        launcher)        d spotlight toggle ;;
-        control)         d control-center toggle ;;
-        settings)        d settings toggle ;;
-        bar)             d bar toggle index 0 ;;
-        lock)            d lock lock ;;
-        volume-up)       d audio increment 5 ;;
-        volume-down)     d audio decrement 5 ;;
-        volume-mute)     d audio mute ;;
-        brightness-up)   d brightness increment 5 "" ;;
-        brightness-down) d brightness decrement 5 "" ;;
-        wallpaper)       d wallpaper set "$1" ;;
-        *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
-      esac
-    else
-      n() { exec noctalia msg "$@"; }
-      case "$cmd" in
-        launcher)        n panel-toggle launcher ;;
-        control)         n panel-toggle control-center ;;
-        settings)        n settings-toggle ;;
-        bar)             n bar-toggle ;;
-        lock)            n session lock ;;
-        volume-up)       n volume-up ;;
-        volume-down)     n volume-down ;;
-        volume-mute)     n volume-mute ;;
-        brightness-up)   n brightness-up ;;
-        brightness-down) n brightness-down ;;
-        wallpaper)       n wallpaper-set "$1" ;;
-        *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
-      esac
-    fi
-    ;;
+  start)           exec noctalia ;;
+  pick)            exec noctalia dmenu -p "${1:-}" ;;
+  launcher)        n panel-toggle launcher ;;
+  control)         n panel-toggle control-center ;;
+  settings)        n settings-toggle ;;
+  bar)             n bar-toggle ;;
+  lock)            n session lock ;;
+  volume-up)       n volume-up ;;
+  volume-down)     n volume-down ;;
+  volume-mute)     n volume-mute ;;
+  brightness-up)   n brightness-up ;;
+  brightness-down) n brightness-down ;;
+  wallpaper)       n wallpaper-set "$1" ;;
+  *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
 esac

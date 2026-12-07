@@ -13,7 +13,7 @@ core/        day-to-day software: zsh, kitty, git, docker, go, rust, node, k8s, 
 nvim/        neovim config and the tools it shells out to
 dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
-desktops/    mango/ (compositor), noctalia/ (shell), dux/ (alternative shell);
+desktops/    mango/ (compositor), noctalia/ (shell);
              i3/ (X11 fallback, not yet updated), yabai/ (macOS)
 session/     standalone launcher/lock/notifications for a bare compositor
 hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
@@ -63,13 +63,6 @@ curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap
 metapac sync       # install packages added to a packages.toml
 metapac clean      # remove packages no longer listed (asks first)
 ```
-
-## Switching shells and sessions
-
-- Session: the login screen offers every installed session (Mango; i3 once
-  that layer is in use).
-- Shell: `desktop-shell use dux` or `desktop-shell use noctalia` swaps the bar,
-  launcher and lock screen on the spot and remembers the choice.
 
 ## Testing in a VM
 
