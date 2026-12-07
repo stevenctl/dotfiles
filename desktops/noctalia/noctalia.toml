@@ -1,8 +1,21 @@
 # Hand-written Noctalia config. Changes made in the settings UI are saved to
-# ~/.local/state/noctalia/settings.toml and win over this file.
+# ~/.local/state/noctalia/settings.toml and win over this file; copy the ones
+# worth keeping from there into here.
 
 [shell]
 telemetry_enabled = false
+corner_radius_scale = 2.0
+
+# Plain text launcher: one flat list, no icons or category tabs.
+[shell.launcher]
+layout = "simple"
+categories = false
+show_icons = false
+colorize_icons = true
+
+[shell.window_switcher]
+current_workspace_only = true
+show_app_icon = false
 
 # Palette follows the wallpaper, and these apps follow the palette. The MangoWM
 # and kitty configs in this repo already include the generated files, so
