@@ -1,0 +1,5 @@
+# Standalone launcher / lock / notifications / idle for a bare compositor.
+# Not for use alongside a full shell: Noctalia already provides all of these,
+# and mako would compete with it for the notification D-Bus name.
+[arch]
+packages = ["fuzzel", "swaylock", "swayidle", "swaybg", "mako"]

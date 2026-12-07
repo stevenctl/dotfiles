@@ -1,0 +1,14 @@
+# Intel ThinkPad (Iris Xe).
+[arch]
+packages = [
+  "mesa",
+  "vulkan-intel",
+  "lib32-mesa",
+  "lib32-vulkan-intel",  # Steam
+  "intel-media-driver",
+  "intel-ucode",
+  "sof-firmware",
+  { name = "power-profiles-daemon", hooks = { after_install = ["sudo", "systemctl", "enable", "power-profiles-daemon.service"] } },
+  "brightnessctl",
+  "fprintd",
+]

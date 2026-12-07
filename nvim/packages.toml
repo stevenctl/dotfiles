@@ -1,0 +1,7 @@
+[arch]
+packages = [
+  "neovim",
+  "ripgrep",        # telescope live grep
+  "fd",             # telescope file finder
+  "tree-sitter-cli",
+]

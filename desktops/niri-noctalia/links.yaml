@@ -1,0 +1,9 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/niri/config.kdl: desktops/niri-noctalia/config.kdl
+    ~/.config/noctalia/config.toml: desktops/niri-noctalia/noctalia.toml

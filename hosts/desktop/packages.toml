@@ -1,0 +1,8 @@
+# Desktop: RTX 4070. lib32-* needs [multilib], which the archinstall config enables.
+[arch]
+packages = [
+  "nvidia-open",
+  "nvidia-utils",
+  "lib32-nvidia-utils",  # Steam
+  "os-prober",           # only matters if this install's GRUB should list Windows
+]

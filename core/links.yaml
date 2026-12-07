@@ -1,0 +1,23 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.zshrc: core/zsh/.zshrc
+    ~/.zshenv: core/zsh/.zshenv
+    ~/.config/kitty/kitty.conf: core/kitty/kitty.conf
+    ~/.config/kitty/everforest-kitty.conf: core/kitty/everforest-kitty.conf
+    ~/.vimrc: core/vim/.vimrc
+    ~/.ideavimrc: core/jetbrains/.ideavimrc
+    ~/.config/environment.d/99-fcitx5.conf: core/fcitx5/environment.conf
+    ~/.config/metapac/config.toml: core/metapac.toml
+
+- shell:
+    - command: '[ -d ~/.oh-my-zsh ] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh ~/.oh-my-zsh'
+      description: Installing oh-my-zsh
+      stderr: true
+    - command: 'command -v claude >/dev/null || [ -x ~/.local/bin/claude ] || curl -fsSL https://claude.ai/install.sh | bash'
+      description: Installing Claude Code
+      stderr: true

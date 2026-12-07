@@ -1,0 +1,11 @@
+# Flutter + Android. The SDKs themselves live in ~/flutter and ~/Android/Sdk
+# (see setup.sh), where core/zsh/custom/1.flutter.zsh and 1.android.zsh expect them.
+[arch]
+packages = [
+  "jdk17-openjdk",
+  "android-tools",  # adb, fastboot
+  { name = "android-udev", hooks = { after_install = ["sh", "-c", "sudo usermod -aG adbusers \"$USER\""] } },
+  # flutter's Linux desktop target
+  "ninja",
+  "gtk3",
+]

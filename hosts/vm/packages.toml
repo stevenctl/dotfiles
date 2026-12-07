@@ -1,0 +1,3 @@
+# QEMU test VM (bootstrap/vm/vm.sh).
+[arch]
+packages = ["mesa", "qemu-guest-agent"]

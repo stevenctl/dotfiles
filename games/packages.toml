@@ -1,0 +1,4 @@
+# Steam. Needs [multilib] (enabled by the archinstall config) and a 32-bit
+# Vulkan driver, which each host's packages.toml provides.
+[arch]
+packages = ["steam", "gamescope", "ttf-liberation"]

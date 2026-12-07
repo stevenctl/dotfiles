@@ -1,74 +1,84 @@
 # Steven's Dotfiles
 
-This repository contains my personal development environment configuration for
-Linux (Manjaro/Arch) and macOS. It automates the setup of a consistent
-development environment across different machines.
+Arch Linux + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://noctalia.dev), split into layers so
+each machine picks what it needs.
 
-**Note:** This configuration is tailored to my personal preferences and
-workflow. You may want to review and modify it before using.
+**Note:** This is tailored to my own preferences. Read it before you run it.
 
-## Components
-
-* **Shell**: ZSH with Oh-My-Zsh
-* **Terminal**: Kitty
-* **Editor**: Neovim with custom plugins and configurations
-* **Window Management**: 
-  * Linux: i3, Sway, Hyprland
-  * macOS: Yabai
-* **Development Tools**:
-  * Languages: Go, Rust, Node.js, C/C++
-  * Containers: Docker, Kubernetes
-  * Utilities: ripgrep, fzf, jq, yq, and more
-
-## Repository Structure
+## Layout
 
 ```
-dotfiles/
-├─ config/              # Application configurations
-│  ├─ kitty/            # Terminal emulator config
-│  ├─ vim/              # Vim/Neovim configuration
-│  │  └─ nvim/          # Neovim-specific config
-│  ├─ wm/               # Window manager configs
-│  │  ├─ i3.conf        # i3 config
-│  │  ├─ hyprland.conf  # Hyprland config
-│  │  ├─ sway.user.conf # Sway config
-│  │  └─ ...            # Other WM, bar, dmenu, themes and configs
-│  └─ jetbrains/        # JetBrains IDE configs and themes
-├─ dotbot/              # Dotbot submodule for installation
-├─ scripts/             # Setup scripts for various tools (run by dotbot)
-│  ├─ setup-go.sh       # Go setup
-│  ├─ setup-neovim.sh   # Neovim setup
-│  ├─ setup-zsh.sh      # ZSH setup
-│  └─ ...               # Other setup scripts
-├─ zsh/                 # ZSH configuration
-│  ├─ .zshrc            # Main ZSH config
-│  └─ custom/           # Custom ZSH scripts (loaded at .zshrc time)
-├─ install              # Main installation script
-└─ install.conf.yaml    # Dotbot configuration
+base/        what archinstall installs (so metapac never removes it)
+core/        day-to-day software: zsh, kitty, git, docker, go, rust, node, k8s, fcitx5
+nvim/        neovim config and the tools it shells out to
+dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
+games/       steam
+desktops/    niri-noctalia/ (current); i3/, hyprland/, sway/, yabai/ (archived)
+session/     standalone launcher/lock/notifications for a bare compositor
+hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
+bootstrap/   archinstall config, first-boot script, VM test harness
 ```
 
-## Installation
+A layer is a directory with any of:
+
+| file            | what it is                                                        |
+| --------------- | ----------------------------------------------------------------- |
+| `links.yaml`    | [dotbot](https://github.com/anishathalye/dotbot) config: symlinks |
+| `packages.toml` | [metapac](https://github.com/ripytide/metapac) group file         |
+| `system.sh`     | root-owned config (`/etc`), run with sudo by `bootstrap.sh`       |
+
+A host is `hosts/<name>/layers`: the layers to apply, one per line.
+
+## New machine
+
+1. Boot the Arch ISO and install the base system. The config has no disk layout
+   and no credentials, so archinstall asks for those:
+
+   ```shell
+   archinstall --config-url https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/user_configuration.json
+   ```
+
+2. Reboot, log in as your user, and run:
+
+   ```shell
+   curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/bootstrap.sh | bash -s -- thinkpad
+   ```
+
+   This installs paru and metapac, clones this repo to `~/dotfiles`, links the
+   host's layers, installs their packages, and runs their `system.sh`.
+
+3. Reboot into the greeter and log in to niri.
+
+## Day to day
 
 ```shell
-git clone https://github.com/yourusername/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install
+./install          # re-link after adding files (host is remembered)
+metapac sync       # install packages added to a packages.toml
+metapac clean      # remove packages no longer listed (asks first)
 ```
 
+## Testing in a VM
 
-## Notes
+`bootstrap/vm/vm.sh all` runs the whole thing (unattended archinstall, then
+`bootstrap.sh vm` against the current working tree) in a QEMU/KVM UEFI VM.
+See the header of that script for the other subcommands.
 
-* The first time, you might have to run this multiple times, remove (and
-  backup) existing config files that would be overwritten, do general tweaking.
-* You may need to restart your shell after the initial installation to ensure
-  all paths are correctly set.
-* Some Neovim plugins (via :mason) may need manual installation for LSPs, DAPs, linters.
+## niri keys
 
-## Dotbot
+`Mod` is Super. `Mod+Shift+/` shows the full list.
 
-Credit to [Dotbot](https://github.com/anishathalye/dotbot) for the installation framework.
-
-[dotbot]: https://github.com/anishathalye/dotbot
-[fork]: https://github.com/anishathalye/dotfiles_template/fork
-[template]: https://github.com/anishathalye/dotfiles_template/generate
-
+| keys                        | action                                         |
+| --------------------------- | ---------------------------------------------- |
+| `Mod+Return`                | kitty                                          |
+| `Mod+D` / `Mod+Space`       | launcher                                       |
+| `Mod+H/J/K/L`               | focus                                          |
+| `Mod+Ctrl+H/J/K/L`          | move                                           |
+| `Mod+1..9`                  | workspace (again to go back)                   |
+| `Mod+Shift+1..9`            | send column to workspace                       |
+| `Mod+Ctrl+1..9`             | send column to workspace and follow            |
+| `Mod+F` / `Mod+Shift+F`     | maximize to edges / fullscreen                 |
+| `Mod+T`                     | toggle floating                                |
+| `Mod+-` / `Mod+Shift+-`     | show scratchpad / send window to scratchpad    |
+| `Mod+R`                     | cycle column width                             |
+| `Mod+Q`                     | close window                                   |
+| `Mod+Escape`                | lock                                           |

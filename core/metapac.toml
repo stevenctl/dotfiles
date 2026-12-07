@@ -1,0 +1,7 @@
+# Group files are symlinked into ~/.config/metapac/groups by ./install, one per
+# layer listed in hosts/<host>/layers, so every group file present is used.
+enabled_backends = ["arch"]
+hostname_groups_enabled = false
+
+[arch]
+package_manager = "paru"

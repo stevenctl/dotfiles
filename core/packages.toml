@@ -1,0 +1,65 @@
+# Day-to-day software, independent of desktop and hardware.
+[arch]
+packages = [
+  "base-devel",
+  "git",
+  "openssh",
+  "wget",
+  "unzip",
+  "man-db",
+
+  # shell + terminal
+  { name = "zsh", hooks = { after_install = ["sh", "-c", "sudo chsh -s /usr/bin/zsh \"$USER\""] } },
+  "kitty",
+  "ghostty",
+  "ttf-jetbrains-mono-nerd",
+  "noto-fonts",
+  "noto-fonts-emoji",
+  "fzf",
+  "jq",
+  "go-yq",
+  "github-cli",
+
+  # languages
+  "go",
+  "golangci-lint",
+  "gopls",
+  "delve",
+  "rustup",  # toolchain is set up by bootstrap.sh
+  "rust-analyzer",
+  "cargo-nextest",
+  # native build deps for ztunnel / agentgateway
+  "clang",
+  "cmake",
+  "lld",
+  "mold",
+  "nodejs",
+  "npm",
+  "typescript-language-server",
+  "prettier",
+  "python",
+  "uv",  # per-project venvs; pytorch and onnxruntime come from pip wheels
+  "protobuf",
+
+  # containers + k8s
+  { name = "docker", hooks = { after_install = ["sh", "-c", "sudo systemctl enable docker.socket && sudo usermod -aG docker \"$USER\""] } },
+  "docker-buildx",
+  "docker-compose",
+  "kubectl",
+  "kind",
+  "helm",
+  "k9s",
+  "istio",  # istioctl
+  # cloud-provider-kind is not packaged: go install sigs.k8s.io/cloud-provider-kind@latest
+
+  # Chinese input (fcitx5-im is a pacman group, which metapac cannot track)
+  "fcitx5",
+  "fcitx5-configtool",
+  "fcitx5-gtk",
+  "fcitx5-qt",
+  "fcitx5-chinese-addons",
+  "noto-fonts-cjk",
+
+  # browser (AUR)
+  "google-chrome",
+]

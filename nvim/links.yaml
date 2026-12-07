@@ -1,0 +1,8 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/nvim: nvim/config

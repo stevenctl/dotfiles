@@ -1,0 +1,20 @@
+# Archived: the Manjaro/i3 setup.
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/picom.conf: desktops/i3/picom.conf
+    ~/.config/i3/config: desktops/i3/i3.conf
+    ~/.i3/config: desktops/i3/i3.conf
+    ~/.config/rofi/config.rasi: desktops/i3/rofi.rasi
+    ~/.config/polybar/config: desktops/i3/polybar.ini
+    ~/.i3/polybar.sh: desktops/i3/polybar.sh
+    ~/.i3/nvidia-smi-polybar.sh: desktops/i3/nvidia-smi-polybar.sh
+    # multi-monitor control (mon) + workspace placement (i3-resnap)
+    ~/.i3/mon: desktops/i3/mon
+    ~/.i3/i3-resnap: desktops/i3/i3-resnap
+    ~/.local/bin/mon: desktops/i3/mon
+    ~/.local/bin/i3-resnap: desktops/i3/i3-resnap

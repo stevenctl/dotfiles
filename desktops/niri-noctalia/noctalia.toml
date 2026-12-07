@@ -1,0 +1,31 @@
+# Hand-written Noctalia config. Changes made in the settings UI are saved to
+# ~/.local/state/noctalia/settings.toml and win over this file.
+
+[shell]
+telemetry_enabled = false
+
+[bar.main]
+position = "top"
+start  = ["workspaces", "taskbar", "active-window"]
+center = ["clock"]
+end    = ["cpu", "cpu-temp", "gpu", "gpu-temp", "ram", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "session"]
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_usage"
+
+[widget.gpu-temp]
+type = "sysmon"
+stat = "gpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
