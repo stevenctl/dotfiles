@@ -104,8 +104,8 @@ binds {
     Mod+Shift+Return hotkey-overlay-title="Floating terminal" { spawn "kitty" "--class=floating-terminal"; }
     Mod+C            hotkey-overlay-title="Browser" { spawn "google-chrome-stable"; }
     Mod+D            hotkey-overlay-title="Launcher" { spawn "~/.local/bin/desktop-shell" "launcher"; }
-    Mod+E            hotkey-overlay-title="Files" { spawn "nautilus"; }
-    Mod+S            hotkey-overlay-title="Control center" { spawn "~/.local/bin/desktop-shell" "control"; }
+    Mod+N            hotkey-overlay-title="Files" { spawn "nautilus"; }
+    Mod+A            hotkey-overlay-title="Control center" { spawn "~/.local/bin/desktop-shell" "control"; }
     Mod+Comma        hotkey-overlay-title="Shell settings" { spawn "~/.local/bin/desktop-shell" "settings"; }
     Mod+B            hotkey-overlay-title="Toggle bar" { spawn "~/.local/bin/desktop-shell" "bar"; }
     Mod+Escape       hotkey-overlay-title="Lock" { spawn "~/.local/bin/desktop-shell" "lock"; }
@@ -162,6 +162,8 @@ binds {
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+W { toggle-column-tabbed-display; }
+    // same key as monocle in MangoWM (and stacking in i3)
+    Mod+S { toggle-column-tabbed-display; }
     Mod+Equal { set-column-width "+10%"; }
     Mod+Shift+Equal { set-column-width "-10%"; }
 

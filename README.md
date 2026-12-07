@@ -85,6 +85,7 @@ See the header of that script for the other subcommands.
 | keys                        | action                                         |
 | --------------------------- | ---------------------------------------------- |
 | `Mod+Return`                | kitty                                          |
+| `Mod+N` / `Mod+A`           | file browser / control center                  |
 | `Mod+D` / `Mod+Space`       | launcher                                       |
 | `Mod+H/J/K/L`               | focus                                          |
 | `Mod+Ctrl+H/J/K/L`          | move                                           |
