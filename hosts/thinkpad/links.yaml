@@ -1,0 +1,8 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/wireplumber/wireplumber.conf.d/51-speaker-suspend.conf: hosts/thinkpad/wireplumber/51-speaker-suspend.conf
