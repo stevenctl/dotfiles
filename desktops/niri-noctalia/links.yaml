@@ -7,3 +7,10 @@
 - link:
     ~/.config/niri/config.kdl: desktops/niri-noctalia/config.kdl
     ~/.config/noctalia/config.toml: desktops/niri-noctalia/noctalia.toml
+    ~/.config/noctalia/templates: desktops/niri-noctalia/templates
+
+- shell:
+    # Copied, not linked: fcitx5 rewrites its own config files.
+    - command: '[ -f ~/.config/fcitx5/conf/classicui.conf ] || install -Dm644 desktops/niri-noctalia/fcitx5-classicui.conf ~/.config/fcitx5/conf/classicui.conf'
+      description: Pointing fcitx5 at the Noctalia theme
+      stderr: true

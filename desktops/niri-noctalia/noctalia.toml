@@ -49,3 +49,18 @@ type = "workspaces"
 hide_when_empty = true
 label_source = "name"
 max_label_chars = 2
+
+# fcitx5's candidate box follows the palette too: a rounded theme rendered from
+# templates/fcitx5 into fcitx5's theme directory, reloaded on every change.
+[theme.templates.user.fcitx5-panel]
+input_path  = "templates/fcitx5/panel.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/panel.svg"
+
+[theme.templates.user.fcitx5-highlight]
+input_path  = "templates/fcitx5/highlight.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/highlight.svg"
+
+[theme.templates.user.fcitx5-theme]
+input_path  = "templates/fcitx5/theme.conf"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/theme.conf"
+post_hook   = "fcitx5-remote -r"
