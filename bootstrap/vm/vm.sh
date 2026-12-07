@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Test the setup in a throwaway UEFI VM. Nothing here touches real disks.
 #
+#   vm.sh all [file.iso]     the whole thing: the three steps below, then bootstrap and reboot.
+#                            Uses the newest EndeavourOS ISO in $VM_DIR unless one is given.
+#
 # Install by hand from any installer ISO (EndeavourOS):
 #   vm.sh iso <file.iso>     fresh disk, boot the ISO in a window; install as user $VM_USER
 #   vm.sh start --gui        boot the installed disk in a window
@@ -131,6 +134,7 @@ cmd_start() {
   [[ "${1:-}" == --gui ]] && display="gtk,gl=on"
   "$QEMU" "${QEMU_ARGS[@]}" -device virtio-vga-gl -display "$display" -daemonize \
     -device virtio-keyboard-pci -serial "file:$VM_DIR/serial.log"
+  [[ " $* " == *" --no-wait "* ]] && return
   wait_ssh
   echo "up: vm.sh ssh"
 }
@@ -151,7 +155,24 @@ cmd_bootstrap() {
   vm_ssh "bash ~/dotfiles/bootstrap/bootstrap.sh $host"
 }
 
+cmd_all() {
+  local iso="${1:-$(ls -t "$VM_DIR"/EndeavourOS_*.iso 2>/dev/null | head -1 || true)}"
+  [[ -f "$iso" ]] || { echo "no ISO: pass one, or put an EndeavourOS ISO in $VM_DIR" >&2; exit 1; }
+  echo "== 1/4  Installer. In the window: online install, no desktop, erase the disk, user '$VM_USER'."
+  echo "        Close the window when the install has finished."
+  cmd_iso "$iso"
+  echo "== 2/4  Booting the installed system. Log in as '$VM_USER' in the window."
+  cmd_start --gui --no-wait
+  echo "== 3/4  Access"
+  cmd_enable_ssh
+  echo "== 4/4  bootstrap.sh ${VM_HOST:-vm}"
+  cmd_bootstrap "${VM_HOST:-vm}"
+  cmd_stop; cmd_start --gui
+  echo "rebooted into the finished system"
+}
+
 case "${1:-}" in
+  all) shift; cmd_all "$@" ;;
   iso) shift; cmd_iso "$@" ;;
   enable-ssh) cmd_enable_ssh ;;
   start) shift; cmd_start "$@" ;;
