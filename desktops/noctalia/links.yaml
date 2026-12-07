@@ -1,0 +1,21 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/noctalia/config.toml: desktops/noctalia/noctalia.toml
+    ~/.config/noctalia/templates: desktops/noctalia/templates
+    # "Set as Background" in file managers -> Noctalia
+    ~/.local/bin/wallpaper-bridge: desktops/noctalia/bin/wallpaper-bridge
+    ~/.local/bin/desktop-shell: desktops/noctalia/bin/desktop-shell
+    ~/.config/systemd/user/wallpaper-bridge.path: desktops/noctalia/systemd/wallpaper-bridge.path
+    ~/.config/systemd/user/wallpaper-bridge.service: desktops/noctalia/systemd/wallpaper-bridge.service
+    ~/.config/systemd/user/graphical-session.target.wants/wallpaper-bridge.path: desktops/noctalia/systemd/wallpaper-bridge.path
+
+- shell:
+    # Copied, not linked: fcitx5 rewrites its own config files.
+    - command: '[ -f ~/.config/fcitx5/conf/classicui.conf ] || install -Dm644 desktops/noctalia/fcitx5-classicui.conf ~/.config/fcitx5/conf/classicui.conf'
+      description: Pointing fcitx5 at the Noctalia theme
+      stderr: true

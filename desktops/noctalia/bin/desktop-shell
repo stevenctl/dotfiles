@@ -30,7 +30,6 @@ link_theme() {
     if (( dux )); then mkdir -p "$(dirname "$1")"; ln -sfn "$2" "$1"; else rm -f "$1"; fi
   }
   over "$c/mango/shell-colors.conf" "$c/mango/dms/colors.conf"
-  over "$c/niri/shell-colors.kdl"   "$c/niri/dms/colors.kdl"
   over "$c/kitty/shell-theme.conf"  "$c/kitty/dank-theme.conf"
   if (( dux )); then echo "theme = dankcolors" > "$c/ghostty/shell-theme"; else rm -f "$c/ghostty/shell-theme"; fi
   for f in "$c/gtk-3.0/gtk.css" "$c/gtk-4.0/gtk.css"; do
@@ -46,7 +45,6 @@ link_theme() {
   fi
   # tell running programs
   [[ -n "${MANGO_INSTANCE_SIGNATURE:-}" ]] && mmsg dispatch reload_config >/dev/null 2>&1
-  [[ -n "${NIRI_SOCKET:-}" ]] && niri msg action load-config-file >/dev/null 2>&1
   pkill -USR1 -x kitty 2>/dev/null
   fcitx5-remote -r >/dev/null 2>&1
   return 0

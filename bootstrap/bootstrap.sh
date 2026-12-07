@@ -43,4 +43,4 @@ while read -r layer; do
   fi
 done < "$DIR/hosts/$HOST/layers"
 
-echo "Done. Reboot to land in niri."
+echo "Done. Reboot to land in the desktop."

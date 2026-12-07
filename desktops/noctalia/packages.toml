@@ -1,17 +1,13 @@
 [arch]
 packages = [
-  "niri",
-  "xwayland-satellite",        # X11 apps; niri starts it on demand
-  "xdg-desktop-portal-gnome",  # screencast + file chooser
+  "xdg-desktop-portal-gnome",  # "Set as Background" from file managers
   "xdg-desktop-portal-gtk",
-  "nautilus",                  # the gnome portal's file chooser
+  "nautilus",                  # file browser
   "gnome-keyring",             # Secret Service, used by Noctalia and Chrome
   "wl-clipboard",
 
   "noctalia",                  # bar, launcher, notifications, lock, OSD, wallpaper
   "upower",
-
-  "nirius",                    # AUR: scratchpad for niri
 
   # login screen; configured by system.sh
   "greetd",

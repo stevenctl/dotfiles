@@ -1,6 +1,6 @@
 # Steven's Dotfiles
 
-Arch Linux + [niri](https://github.com/YaLTeR/niri) + [Noctalia](https://noctalia.dev), split into layers so
+Arch Linux + [MangoWM](https://mangowm.github.io) + [Noctalia](https://noctalia.dev), split into layers so
 each machine picks what it needs.
 
 **Note:** This is tailored to my own preferences. Read it before you run it.
@@ -13,7 +13,8 @@ core/        day-to-day software: zsh, kitty, git, docker, go, rust, node, k8s, 
 nvim/        neovim config and the tools it shells out to
 dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
-desktops/    niri-noctalia/ (current); mango/, dux/ (trying); i3/, hyprland/, sway/, yabai/ (archived)
+desktops/    mango/ (compositor), noctalia/ (shell), dux/ (alternative shell);
+             i3/ (X11 fallback, not yet updated), yabai/ (macOS)
 session/     standalone launcher/lock/notifications for a bare compositor
 hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
 bootstrap/   archinstall config, first-boot script, VM test harness
@@ -63,12 +64,10 @@ metapac sync       # install packages added to a packages.toml
 metapac clean      # remove packages no longer listed (asks first)
 ```
 
-## Switching desktops
+## Switching shells and sessions
 
-- Compositor: log out (`Mod+Shift+E`) and pick **Niri** or **Mango** at the login
-  screen. Both use the same keys where they overlap; MangoWM adds `Mod+E`
-  (cycle fair / master left / master right / scrolling), `Mod+Shift+S` (layout
-  menu) and a built-in scratchpad.
+- Session: the login screen offers every installed session (Mango; i3 once
+  that layer is in use).
 - Shell: `desktop-shell use dux` or `desktop-shell use noctalia` swaps the bar,
   launcher and lock screen on the spot and remembers the choice.
 
@@ -78,25 +77,29 @@ metapac clean      # remove packages no longer listed (asks first)
 `bootstrap.sh vm` against the current working tree) in a QEMU/KVM UEFI VM.
 See the header of that script for the other subcommands.
 
-## niri keys
+## Keys
 
-`Mod` is Super. `Mod+Shift+/` shows the full list.
+`Mod` is Super. The full list is `desktops/mango/config.conf`.
 
 | keys                        | action                                         |
 | --------------------------- | ---------------------------------------------- |
-| `Mod+Return`                | kitty                                          |
-| `Mod+N` / `Mod+A`           | file browser / control center                  |
-| `Mod+D` / `Mod+Space`       | launcher                                       |
+| `Mod+Return`                | kitty (`Shift`: floating)                      |
+| `Mod+D`                     | launcher                                       |
+| `Mod+C` / `Mod+N` / `Mod+A` | Chrome / file browser / control center         |
 | `Mod+H/J/K/L`               | focus                                          |
 | `Mod+Shift+H/J/K/L`         | move / reorder                                 |
-| `Mod+Ctrl+H/J/K/L`          | focus another monitor                          |
+| `Mod+Ctrl+H/J/K/L`          | focus another monitor (`Shift`: send window)   |
 | `Mod+1..9,0`                | workspace (again to go back)                   |
-| `Mod+Shift+1..9,0`           | send column to workspace                       |
-| `Mod+Ctrl+1..9,0`            | send column to workspace and follow            |
-| `Mod+F` / `Mod+Shift+F`     | maximize to edges / fullscreen                 |
-| `Mod+T`                     | toggle floating                                |
+| `Mod+Shift+1..9,0`          | send window to workspace                       |
+| `Mod+Ctrl+1..9,0`           | send window to workspace and follow            |
+| `Mod+E`                     | cycle layout: fair, master left/right, scroller |
+| `Mod+Shift+S`               | layout menu                                    |
+| `Mod+F` / `Mod+Shift+F`     | maximize / fullscreen                          |
+| `Mod+T`, `Mod+Shift+Space`  | toggle floating                                |
 | `Mod+-` / `Mod+Shift+-`     | show scratchpad / send window to scratchpad    |
-| `Mod+R`                     | cycle column width                             |
+| `Mod+R`                     | cycle width (scroller)                         |
 | `Mod+Q`                     | close window                                   |
 | `Mod+B`                     | show / hide the bar                            |
 | `Mod+Escape`                | lock                                           |
+| `Print` / `Ctrl+Print`      | screenshot region / screen                     |
+| `Mod+Shift+R` / `Mod+Shift+E` | reload config / log out                      |

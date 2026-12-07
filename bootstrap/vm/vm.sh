@@ -174,7 +174,7 @@ cmd_start() {
   running && { echo "already running"; return; }
   [[ -f "$DISK" ]] || { echo "no disk; run vm.sh install" >&2; exit 1; }
   qemu_base
-  # niri refuses software renderers, so the guest needs virgl (virtio-vga-gl).
+  # The compositor wants a real GPU, so the guest gets virgl (virtio-vga-gl).
   local display="egl-headless,rendernode=${VM_RENDERNODE:-/dev/dri/renderD128}"
   [[ "${1:-}" == --gui ]] && display="gtk,gl=on"
   "$QEMU" "${QEMU_ARGS[@]}" -device virtio-vga-gl -display "$display" -daemonize \
@@ -206,11 +206,11 @@ case "${1:-}" in
   bootstrap) shift; cmd_bootstrap "$@" ;;
   ssh) shift; vm_ssh "$@" ;;
   screenshot)
-    # QEMU cannot dump a virgl scanout, so once niri is up ask niri instead.
+    # QEMU cannot dump a virgl scanout, so once the desktop is up use grim.
     out="$(realpath "${2:?png path}")"
     qmp screendump "{\"filename\": \"$out\", \"format\": \"png\"}" 2>/dev/null ||
-      vm_ssh 'export NIRI_SOCKET=$(echo /run/user/$UID/niri.*.sock); f=$(mktemp -u /tmp/shot-XXXX.png);
-              niri msg action screenshot-screen --path "$f" >/dev/null && sleep 1 && cat "$f" && rm "$f"' > "$out" ;;
+      vm_ssh 'export XDG_RUNTIME_DIR=/run/user/$UID; export WAYLAND_DISPLAY=$(basename "$(ls $XDG_RUNTIME_DIR/wayland-* | grep -v lock | head -1)");
+              grim -' > "$out" ;;
   type)
     python3 - "${2:?text}" <<'EOF' | while read -r k; do qmp send-key "{\"keys\": [$k]}"; done
 import sys

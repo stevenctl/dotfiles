@@ -8,7 +8,7 @@ set -euo pipefail
 
 USB="${USB:-/run/archiso/cowspace}"   # the stick's DOTFILES partition
 REPO="$USB/dotfiles"
-TITLE="Arch + niri install"
+TITLE="Arch + MangoWM install"
 
 die() { echo; echo "!! $*" >&2; echo "You are in the live system's shell. Re-run with: /autoinstall.sh"; exit 1; }
 trap 'die "stopped at line $LINENO"' ERR

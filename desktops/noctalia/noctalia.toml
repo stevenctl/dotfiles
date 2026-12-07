@@ -4,7 +4,7 @@
 [shell]
 telemetry_enabled = false
 
-# Palette follows the wallpaper, and these apps follow the palette. The niri
+# Palette follows the wallpaper, and these apps follow the palette. The MangoWM
 # and kitty configs in this repo already include the generated files, so
 # Noctalia has nothing to add to them.
 [theme]
@@ -13,7 +13,7 @@ source = "wallpaper"
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["niri", "kitty", "ghostty", "gtk3", "gtk4", "mango"]
+builtin_ids = ["kitty", "ghostty", "gtk3", "gtk4", "mango"]
 
 [bar.main]
 position = "top"

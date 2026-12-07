@@ -1,9 +1,0 @@
-# Archived.
-- defaults:
-    link:
-      create: true
-      relink: true
-      force: false
-
-- link:
-    ~/.config/sway/config.d/user.conf: desktops/sway/sway.user.conf

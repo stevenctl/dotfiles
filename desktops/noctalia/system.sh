@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Root-owned config for the niri session. Run as root by bootstrap.sh.
+# Root-owned config for the desktop session. Run as root by bootstrap.sh.
 set -euo pipefail
 
 # greetd is the login screen, unless the system already has a display manager
-# (a distro that ships sddm, say); that one can start niri just as well.
+# (a distro that ships sddm, say); that one can start the session just as well.
 dm="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)"
 if [[ -n "$dm" && "$dm" != */greetd.service ]]; then
   echo "keeping existing display manager: $(basename "$dm")"
@@ -15,7 +15,8 @@ install -Dm644 /dev/stdin /etc/greetd/config.toml <<'TOML'
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --cmd niri-session"
+# F3 picks the session: Mango, or i3 if that layer is installed
+command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions:/usr/share/xsessions"
 user = "greeter"
 TOML
 systemctl enable greetd.service
