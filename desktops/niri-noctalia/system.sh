@@ -2,6 +2,14 @@
 # Root-owned config for the niri session. Run as root by bootstrap.sh.
 set -euo pipefail
 
+# greetd is the login screen, unless the system already has a display manager
+# (a distro that ships sddm, say); that one can start niri just as well.
+dm="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)"
+if [[ -n "$dm" && "$dm" != */greetd.service ]]; then
+  echo "keeping existing display manager: $(basename "$dm")"
+  exit 0
+fi
+
 install -Dm644 /dev/stdin /etc/greetd/config.toml <<'TOML'
 [terminal]
 vt = 1
