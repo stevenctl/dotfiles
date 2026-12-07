@@ -31,23 +31,29 @@ A host is `hosts/<name>/layers`: the layers to apply, one per line.
 
 ## New machine
 
-1. Boot the Arch ISO and install the base system. The config has no disk layout
-   and no credentials, so archinstall asks for those:
+1. Make the stick (erases it; uses the ISO that `vm.sh` downloaded):
 
    ```shell
-   archinstall --config-url https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/user_configuration.json
+   sudo bootstrap/usb/write-usb.sh /dev/sdX
    ```
 
-2. Reboot, log in as your user, and run:
+2. Boot it. The installer starts by itself: it asks for Wi-Fi if there is no
+   network, which machine this is, which disk to erase, and a user and
+   password. It shows what will be erased and makes you type the disk name
+   before touching anything. Then it installs Arch and runs
+   `bootstrap/bootstrap.sh` for the chosen host.
 
-   ```shell
-   curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/bootstrap.sh | bash -s -- thinkpad
-   ```
+3. Remove the stick and reboot into the greeter.
 
-   This installs paru and metapac, clones this repo to `~/dotfiles`, links the
-   host's layers, installs their packages, and runs their `system.sh`.
+Both `linux` and `linux-lts` are installed; if a new kernel misbehaves, pick the
+LTS entry in the boot menu. Cancelling the installer leaves you in the Arch live
+shell, which is also the rescue environment.
 
-3. Reboot into the greeter and log in to niri.
+To set up an already-installed Arch instead:
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/bootstrap.sh | bash -s -- thinkpad
+```
 
 ## Day to day
 

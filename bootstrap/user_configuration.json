@@ -10,7 +10,7 @@
     "removable": false
   },
   "hostname": "arch",
-  "kernels": ["linux"],
+  "kernels": ["linux", "linux-lts"],
   "locale_config": {
     "kb_layout": "us",
     "sys_enc": "UTF-8",

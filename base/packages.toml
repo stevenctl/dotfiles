@@ -5,6 +5,7 @@
 packages = [
   "base",
   "linux",
+  "linux-lts",       # fallback kernel: pick it in the boot menu if a new kernel misbehaves
   "linux-firmware",
   "mkinitcpio",
   "sudo",
