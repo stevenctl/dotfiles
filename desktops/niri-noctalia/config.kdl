@@ -49,6 +49,7 @@ workspace "6"
 workspace "7"
 workspace "8"
 workspace "9"
+workspace "10"
 
 spawn-at-startup "noctalia"
 spawn-at-startup "niriusd"
@@ -175,6 +176,7 @@ binds {
     Mod+7 { focus-workspace "7"; }
     Mod+8 { focus-workspace "8"; }
     Mod+9 { focus-workspace "9"; }
+    Mod+0 { focus-workspace "10"; }
 
     // send the column there and stay here
     Mod+Shift+1 { move-column-to-workspace "1" focus=false; }
@@ -186,6 +188,7 @@ binds {
     Mod+Shift+7 { move-column-to-workspace "7" focus=false; }
     Mod+Shift+8 { move-column-to-workspace "8" focus=false; }
     Mod+Shift+9 { move-column-to-workspace "9" focus=false; }
+    Mod+Shift+0 { move-column-to-workspace "10" focus=false; }
 
     // send the column there and follow it
     Mod+Ctrl+1 { move-column-to-workspace "1"; }
@@ -197,6 +200,7 @@ binds {
     Mod+Ctrl+7 { move-column-to-workspace "7"; }
     Mod+Ctrl+8 { move-column-to-workspace "8"; }
     Mod+Ctrl+9 { move-column-to-workspace "9"; }
+    Mod+Ctrl+0 { move-column-to-workspace "10"; }
 
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }

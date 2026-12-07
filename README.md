@@ -79,9 +79,9 @@ See the header of that script for the other subcommands.
 | `Mod+D` / `Mod+Space`       | launcher                                       |
 | `Mod+H/J/K/L`               | focus                                          |
 | `Mod+Ctrl+H/J/K/L`          | move                                           |
-| `Mod+1..9`                  | workspace (again to go back)                   |
-| `Mod+Shift+1..9`            | send column to workspace                       |
-| `Mod+Ctrl+1..9`             | send column to workspace and follow            |
+| `Mod+1..9,0`                | workspace (again to go back)                   |
+| `Mod+Shift+1..9,0`           | send column to workspace                       |
+| `Mod+Ctrl+1..9,0`            | send column to workspace and follow            |
 | `Mod+F` / `Mod+Shift+F`     | maximize to edges / fullscreen                 |
 | `Mod+T`                     | toggle floating                                |
 | `Mod+-` / `Mod+Shift+-`     | show scratchpad / send window to scratchpad    |

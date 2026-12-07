@@ -6,6 +6,7 @@ telemetry_enabled = false
 
 [bar.main]
 position = "top"
+margin_ends = 0   # full width; the default inset leaves too little room for the widgets
 start  = ["workspaces", "taskbar", "active-window"]
 center = ["clock"]
 end    = ["cpu", "cpu-temp", "gpu", "gpu-temp", "ram", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "session"]
