@@ -49,7 +49,8 @@ workspace "8"
 workspace "9"
 workspace "10"
 
-spawn-at-startup "noctalia"
+// Noctalia or Dux, whichever `desktop-shell use` last picked
+spawn-at-startup "~/.local/bin/desktop-shell" "start"
 spawn-at-startup "niriusd"
 spawn-at-startup "fcitx5" "-d"
 
@@ -102,12 +103,12 @@ binds {
     Mod+Return       hotkey-overlay-title="Terminal" { spawn "kitty"; }
     Mod+Shift+Return hotkey-overlay-title="Floating terminal" { spawn "kitty" "--class=floating-terminal"; }
     Mod+C            hotkey-overlay-title="Browser" { spawn "google-chrome-stable"; }
-    Mod+D            hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+D            hotkey-overlay-title="Launcher" { spawn "~/.local/bin/desktop-shell" "launcher"; }
     Mod+E            hotkey-overlay-title="Files" { spawn "nautilus"; }
-    Mod+S            hotkey-overlay-title="Control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-    Mod+Comma        hotkey-overlay-title="Noctalia settings" { spawn "noctalia" "msg" "settings-toggle"; }
-    Mod+B            hotkey-overlay-title="Toggle bar" { spawn "noctalia" "msg" "bar-toggle"; }
-    Mod+Escape       hotkey-overlay-title="Lock" { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+S            hotkey-overlay-title="Control center" { spawn "~/.local/bin/desktop-shell" "control"; }
+    Mod+Comma        hotkey-overlay-title="Shell settings" { spawn "~/.local/bin/desktop-shell" "settings"; }
+    Mod+B            hotkey-overlay-title="Toggle bar" { spawn "~/.local/bin/desktop-shell" "bar"; }
+    Mod+Escape       hotkey-overlay-title="Lock" { spawn "~/.local/bin/desktop-shell" "lock"; }
 
     // input method: Ctrl+Space toggles; these jump straight to one or the other
     Mod+Z hotkey-overlay-title="Pinyin" { spawn "fcitx5-remote" "-s" "pinyin"; }
@@ -208,11 +209,11 @@ binds {
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 
     // ── media keys (Noctalia shows the OSD) ──
-    XF86AudioRaiseVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
-    XF86AudioLowerVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
-    XF86AudioMute         allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "~/.local/bin/desktop-shell" "volume-up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "~/.local/bin/desktop-shell" "volume-down"; }
+    XF86AudioMute         allow-when-locked=true { spawn "~/.local/bin/desktop-shell" "volume-mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "~/.local/bin/desktop-shell" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "~/.local/bin/desktop-shell" "brightness-down"; }
 
     // ── screenshots ──
     Print { screenshot; }

@@ -1,0 +1,15 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    ~/.config/mango/config.conf: desktops/mango/config.conf
+    ~/.local/bin/mango-screenshot: desktops/mango/bin/mango-screenshot
+
+- shell:
+    # the config sources this; Noctalia overwrites it with the real palette
+    - command: '[ -f ~/.config/mango/noctalia.conf ] || touch ~/.config/mango/noctalia.conf'
+      description: Placeholder for the generated MangoWM colours
+      stderr: true

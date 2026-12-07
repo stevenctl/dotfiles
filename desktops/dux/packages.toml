@@ -1,0 +1,7 @@
+# Dux Modular Shell (formerly DankMaterialShell): an alternative to Noctalia.
+# Switch with `desktop-shell use dux` / `desktop-shell use noctalia`.
+[arch]
+packages = [
+  "dux-shell",
+  "matugen",   # wallpaper-derived colours
+]

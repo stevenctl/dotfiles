@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # "Set as Background" in Nautilus (and anything else using the desktop portal)
 # only writes the picture to ~/.config/background; GNOME would then display it.
-# Here Noctalia draws the wallpaper, so hand the picture to it. Each one is
+# Here the desktop shell draws the wallpaper, so hand the picture to it. Each one is
 # stored under a name derived from its content, since Noctalia tracks
 # wallpapers by path and the portal always writes to the same one.
 set -euo pipefail
@@ -12,4 +12,4 @@ mkdir -p "$dir"
 ext="$(file -b --extension "$src" | cut -d/ -f1)"; [[ "$ext" == "???" ]] && ext=img
 dst="$dir/background-$(sha256sum "$src" | cut -c1-12).$ext"
 [[ -f "$dst" ]] || cp "$src" "$dst"
-noctalia msg wallpaper-set "$dst"
+"$HOME/.local/bin/desktop-shell" wallpaper "$dst"

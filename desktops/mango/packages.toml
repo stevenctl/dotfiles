@@ -1,0 +1,7 @@
+[arch]
+packages = [
+  "mangowm",
+  "xdg-desktop-portal-wlr",  # screen sharing
+  "grim",                    # screenshots
+  "slurp",
+]

@@ -13,7 +13,7 @@ source = "wallpaper"
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["niri", "kitty", "ghostty", "gtk3", "gtk4"]
+builtin_ids = ["niri", "kitty", "ghostty", "gtk3", "gtk4", "mango"]
 
 [bar.main]
 position = "top"

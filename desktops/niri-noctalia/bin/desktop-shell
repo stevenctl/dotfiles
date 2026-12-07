@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# One front door for the desktop shell (bar, launcher, lock, OSD), so the
+# compositor configs don't care whether Noctalia or Dux is running.
+#
+#   desktop-shell start            start the chosen shell (compositor autostart)
+#   desktop-shell use noctalia|dux switch now, and remember the choice
+#   desktop-shell which            print the current choice
+#   desktop-shell <action> [arg]   launcher control settings bar lock
+#                                  volume-up volume-down volume-mute
+#                                  brightness-up brightness-down wallpaper <file>
+set -euo pipefail
+choice_file="${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/shell"
+
+which_shell() {
+  local s; s="$(cat "$choice_file" 2>/dev/null || true)"
+  [[ "$s" == dux ]] && command -v dms >/dev/null && { echo dux; return; }
+  echo noctalia
+}
+run() { case "$(which_shell)" in dux) exec dms run ;; *) exec noctalia ;; esac; }
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  which) which_shell ;;
+  start) run ;;
+  use)
+    [[ "${1:-}" == noctalia || "${1:-}" == dux ]] || { echo "usage: desktop-shell use noctalia|dux" >&2; exit 2; }
+    [[ "$1" == dux ]] && ! command -v dms >/dev/null && { echo "dux-shell is not installed" >&2; exit 1; }
+    mkdir -p "$(dirname "$choice_file")"; echo "$1" > "$choice_file"
+    pkill -x noctalia 2>/dev/null || true
+    command -v dms >/dev/null && dms kill >/dev/null 2>&1 || true
+    sleep 1
+    setsid -f "$0" start >/dev/null 2>&1 </dev/null
+    ;;
+  *)
+    if [[ "$(which_shell)" == dux ]]; then
+      d() { exec dms ipc call "$@"; }
+      case "$cmd" in
+        launcher)        d spotlight toggle ;;
+        control)         d control-center toggle ;;
+        settings)        d settings toggle ;;
+        bar)             d bar toggle index 0 ;;
+        lock)            d lock lock ;;
+        volume-up)       d audio increment 5 ;;
+        volume-down)     d audio decrement 5 ;;
+        volume-mute)     d audio mute ;;
+        brightness-up)   d brightness increment 5 "" ;;
+        brightness-down) d brightness decrement 5 "" ;;
+        wallpaper)       d wallpaper set "$1" ;;
+        *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
+      esac
+    else
+      n() { exec noctalia msg "$@"; }
+      case "$cmd" in
+        launcher)        n panel-toggle launcher ;;
+        control)         n panel-toggle control-center ;;
+        settings)        n settings-toggle ;;
+        bar)             n bar-toggle ;;
+        lock)            n session lock ;;
+        volume-up)       n volume-up ;;
+        volume-down)     n volume-down ;;
+        volume-mute)     n volume-mute ;;
+        brightness-up)   n brightness-up ;;
+        brightness-down) n brightness-down ;;
+        wallpaper)       n wallpaper-set "$1" ;;
+        *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
+      esac
+    fi
+    ;;
+esac

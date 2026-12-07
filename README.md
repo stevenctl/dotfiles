@@ -13,7 +13,7 @@ core/        day-to-day software: zsh, kitty, git, docker, go, rust, node, k8s, 
 nvim/        neovim config and the tools it shells out to
 dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
-desktops/    niri-noctalia/ (current); i3/, hyprland/, sway/, yabai/ (archived)
+desktops/    niri-noctalia/ (current); mango/, dux/ (trying); i3/, hyprland/, sway/, yabai/ (archived)
 session/     standalone launcher/lock/notifications for a bare compositor
 hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
 bootstrap/   archinstall config, first-boot script, VM test harness
@@ -62,6 +62,15 @@ curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap
 metapac sync       # install packages added to a packages.toml
 metapac clean      # remove packages no longer listed (asks first)
 ```
+
+## Switching desktops
+
+- Compositor: log out (`Mod+Shift+E`) and pick **Niri** or **Mango** at the login
+  screen. Both use the same keys where they overlap; MangoWM adds `Mod+E`
+  (cycle scrolling / dwindle / master / grid), `Mod+S` (monocle) and a built-in
+  scratchpad.
+- Shell: `desktop-shell use dux` or `desktop-shell use noctalia` swaps the bar,
+  launcher and lock screen on the spot and remembers the choice.
 
 ## Testing in a VM
 

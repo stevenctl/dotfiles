@@ -10,6 +10,7 @@
     ~/.config/noctalia/templates: desktops/niri-noctalia/templates
     # "Set as Background" in file managers -> Noctalia
     ~/.local/bin/wallpaper-bridge: desktops/niri-noctalia/bin/wallpaper-bridge
+    ~/.local/bin/desktop-shell: desktops/niri-noctalia/bin/desktop-shell
     ~/.config/systemd/user/wallpaper-bridge.path: desktops/niri-noctalia/systemd/wallpaper-bridge.path
     ~/.config/systemd/user/wallpaper-bridge.service: desktops/niri-noctalia/systemd/wallpaper-bridge.service
     ~/.config/systemd/user/graphical-session.target.wants/wallpaper-bridge.path: desktops/niri-noctalia/systemd/wallpaper-bridge.path
