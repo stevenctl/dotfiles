@@ -1,2 +1,13 @@
+# The X11 fallback session, for when Wayland misbehaves.
 [arch]
-packages = ["i3-wm", "i3status", "rofi", "picom", "python-pywal"]
+packages = [
+  "xorg-server",
+  "xorg-xinit",   # greetd starts X sessions through startx
+  "xorg-xrandr",  # used by the mon script
+  "i3-wm",
+  "i3status",
+  "i3lock",
+  "rofi",
+  "picom",
+  "python-pywal",
+]

@@ -1,5 +1,25 @@
 # Steven's Dotfiles
 
+Intended to get me up and running on a new machine quickly.
+
+There are 3 main components:
+* Arch Install: `bootstrap/`
+  * archinstall confg + lightweight menu
+  * USB media script
+  * VM test harness
+* Software manifest: scattered `packages.toml` managed by [metapac]()
+    * Dev toolchains (e.g Go, Rust, Flutter, Python, JavaScript, etc.)
+    * Desktop environment (shell, window manager, greeter, pinyin ime, etc)
+    * Day-to-day utilities (terminal, rg, btop, gh, etc.)
+    * Run `metapac sync` to install new things from the repo.
+    * Never run `metapac clean` - it will probably remove a lot of things you don't want to remove.
+* Configs: managed with `dotbot/` to symlink
+  * Desktop enviornment and window manager with my muscle memory.
+  * Neovim with my preferred plugins and keybinds
+  * zsh
+  * more
+
+
 Arch Linux + [MangoWM](https://mangowm.github.io) + [Noctalia](https://noctalia.dev), split into layers so
 each machine picks what it needs.
 
@@ -14,7 +34,7 @@ nvim/        neovim config and the tools it shells out to
 dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
 desktops/    mango/ (compositor), noctalia/ (shell);
-             i3/ (X11 fallback, not yet updated)
+             i3/ (X11 fallback: the old Manjaro config, untested on Arch)
 hosts/       thinkpad/, desktop/, vm/ : hardware packages and fixes for one machine
 bootstrap/   archinstall config, first-boot script, VM test harness
 ```
