@@ -88,7 +88,8 @@ See the header of that script for the other subcommands.
 | `Mod+N` / `Mod+A`           | file browser / control center                  |
 | `Mod+D` / `Mod+Space`       | launcher                                       |
 | `Mod+H/J/K/L`               | focus                                          |
-| `Mod+Ctrl+H/J/K/L`          | move                                           |
+| `Mod+Shift+H/J/K/L`         | move / reorder                                 |
+| `Mod+Ctrl+H/J/K/L`          | focus another monitor                          |
 | `Mod+1..9,0`                | workspace (again to go back)                   |
 | `Mod+Shift+1..9,0`           | send column to workspace                       |
 | `Mod+Ctrl+1..9,0`            | send column to workspace and follow            |
