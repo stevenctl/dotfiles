@@ -107,6 +107,7 @@ binds {
     Mod+E            hotkey-overlay-title="Files" { spawn "nautilus"; }
     Mod+S            hotkey-overlay-title="Control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+Comma        hotkey-overlay-title="Noctalia settings" { spawn "noctalia" "msg" "settings-toggle"; }
+    Mod+B            hotkey-overlay-title="Toggle bar" { spawn "noctalia" "msg" "bar-toggle"; }
     Mod+Escape       hotkey-overlay-title="Lock" { spawn "noctalia" "msg" "session" "lock"; }
 
     // ── windows ──

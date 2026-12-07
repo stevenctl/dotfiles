@@ -87,4 +87,5 @@ See the header of that script for the other subcommands.
 | `Mod+-` / `Mod+Shift+-`     | show scratchpad / send window to scratchpad    |
 | `Mod+R`                     | cycle column width                             |
 | `Mod+Q`                     | close window                                   |
+| `Mod+B`                     | show / hide the bar                            |
 | `Mod+Escape`                | lock                                           |
