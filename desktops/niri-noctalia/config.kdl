@@ -109,6 +109,10 @@ binds {
     Mod+B            hotkey-overlay-title="Toggle bar" { spawn "noctalia" "msg" "bar-toggle"; }
     Mod+Escape       hotkey-overlay-title="Lock" { spawn "noctalia" "msg" "session" "lock"; }
 
+    // input method: Ctrl+Space toggles; these jump straight to one or the other
+    Mod+Z hotkey-overlay-title="Pinyin" { spawn "fcitx5-remote" "-s" "pinyin"; }
+    Mod+Y hotkey-overlay-title="English" { spawn "fcitx5-remote" "-s" "keyboard-us"; }
+
     // ── windows ──
     Mod+Q repeat=false { close-window; }
     Mod+F { maximize-window-to-edges; }
