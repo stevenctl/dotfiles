@@ -91,7 +91,17 @@ return flatten_plugin_list {
 	{ "folke/lazydev.nvim",                config = true,                 priority = 1000, },
 	{ "williamboman/mason.nvim",           config = true },
 	{ "williamboman/mason-lspconfig.nvim", opts = { handlers = handlers } },
-	{ "neovim/nvim-lspconfig",             dependencies = { navbuddy } },
+	{ "neovim/nvim-lspconfig", dependencies = { navbuddy }, config = function()
+		local capabilities = require('cmp_nvim_lsp').default_capabilities()
+		vim.lsp.config("gdscript", { capabilities = capabilities })
+		vim.lsp.enable("gdscript")
+		-- Auto-start server pipe when opening Neovim inside a Godot project
+		local gdproject = io.open(vim.fn.getcwd() .. "/project.godot", "r")
+		if gdproject then
+			io.close(gdproject)
+			vim.fn.serverstart("./godothost")
+		end
+	end },
 	require("user.lsp.lspsaga"),
 	require("user.lsp.dap"),
 	{ 'akinsho/flutter-tools.nvim', config = true, dependencies = { 'nvim-lua/plenary.nvim', lazy = false } },
