@@ -234,3 +234,5 @@ binds {
 // current palette (its "niri" template). Optional so a first boot, before
 // Noctalia has written the file, still loads. Keep this last so it wins.
 include optional=true "noctalia.kdl"
+// ...unless Dux is the active shell (link managed by `desktop-shell`)
+include optional=true "shell-colors.kdl"
