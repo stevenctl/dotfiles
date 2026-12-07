@@ -60,8 +60,12 @@ curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap
 ```shell
 ./install          # re-link after adding files (host is remembered)
 metapac sync       # install packages added to a packages.toml
-metapac clean      # remove packages no longer listed (asks first)
+metapac unmanaged  # list what is installed but not in any packages.toml
 ```
+
+`metapac clean` uninstalls everything `unmanaged` prints, not only packages
+that were once listed here. Nothing in this repo runs it. Read the list first
+if you ever do.
 
 ## Testing in a VM
 
