@@ -43,7 +43,8 @@ while ! online; do
 done
 
 # ── which machine ────────────────────────────────────────────────────────────
-items=(); for h in "$REPO"/hosts/*/; do h="$(basename "$h")"; items+=("$h" ""); done
+items=(); for h in "$REPO"/hosts/*/; do h="$(basename "$h")"; [[ "$h" == other ]] || items+=("$h" ""); done
+items+=("other" "none of these: no machine-specific fixes")
 HOST="$(menu "Which machine is this?" "${items[@]}")" || die "cancelled"
 
 # ── which disk ───────────────────────────────────────────────────────────────

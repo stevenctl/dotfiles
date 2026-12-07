@@ -1,0 +1,9 @@
+# Catch-all for a machine with no directory of its own in hosts/: no hacks,
+# just open-source graphics that work on Intel and AMD. For NVIDIA, or once a
+# machine needs fixes of its own, give it a directory next to this one.
+[arch]
+packages = [
+  "mesa",
+  "vulkan-intel",
+  "vulkan-radeon",
+]
