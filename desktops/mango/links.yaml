@@ -9,6 +9,7 @@
     ~/.config/xdg-desktop-portal/mango-portals.conf: desktops/mango/portals.conf
     ~/.local/bin/mango-screenshot: desktops/mango/bin/mango-screenshot
     ~/.local/bin/mango-layout: desktops/mango/bin/mango-layout
+    ~/.local/bin/mango-logout: desktops/mango/bin/mango-logout
 
 - shell:
     # the config sources this; Noctalia overwrites it with the real palette

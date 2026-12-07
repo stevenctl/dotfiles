@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Ask before ending the session. "No" is first, so Enter alone cancels.
+set -euo pipefail
+choice="$(printf '%s\n' "No, stay" "Yes, log out" | "$HOME/.local/bin/desktop-shell" pick "Log out?")" || exit 0
+[[ "$choice" == "Yes, log out" ]] && mmsg dispatch quit

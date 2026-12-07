@@ -95,4 +95,4 @@ See the header of that script for the other subcommands.
 | `Mod+B`                     | show / hide the bar                            |
 | `Mod+Escape`                | lock                                           |
 | `Print` / `Ctrl+Print`      | screenshot region / screen                     |
-| `Mod+Shift+R` / `Mod+Shift+E` | reload config / log out                      |
+| `Mod+Shift+R` / `Mod+Shift+E` | reload config / log out (asks first)         |
