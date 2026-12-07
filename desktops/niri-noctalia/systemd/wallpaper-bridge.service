@@ -1,0 +1,6 @@
+[Unit]
+Description=Give the portal's wallpaper to Noctalia
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/wallpaper-bridge
