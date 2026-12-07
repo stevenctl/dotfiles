@@ -158,11 +158,17 @@ cmd_bootstrap() {
 cmd_all() {
   local iso="${1:-$(ls -t "$VM_DIR"/EndeavourOS_*.iso 2>/dev/null | head -1 || true)}"
   [[ -f "$iso" ]] || { echo "no ISO: pass one, or put an EndeavourOS ISO in $VM_DIR" >&2; exit 1; }
-  echo "== 1/4  Installer. In the window: online install, no desktop, erase the disk, user '$VM_USER'."
-  echo "        Close the window when the install has finished."
-  cmd_iso "$iso"
+  # A disk that already holds an install is kept, so a run that was interrupted
+  # after the installer can be picked up again. VM_FRESH=1 starts over.
+  if [[ -z "${VM_FRESH:-}" && -f "$DISK" && "$(stat -c %s "$DISK")" -gt $((1 << 30)) ]]; then
+    echo "== 1/4  Keeping the existing install on $DISK (VM_FRESH=1 to redo it)."
+  else
+    echo "== 1/4  Installer. In the window: online install, no desktop, erase the disk, user '$VM_USER'."
+    echo "        Close the window when the install has finished."
+    cmd_iso "$iso"
+  fi
   echo "== 2/4  Booting the installed system. Log in as '$VM_USER' in the window."
-  cmd_start --gui --no-wait
+  running || cmd_start --gui --no-wait
   echo "== 3/4  Access"
   cmd_enable_ssh
   echo "== 4/4  bootstrap.sh ${VM_HOST:-vm}"
