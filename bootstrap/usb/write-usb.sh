@@ -16,18 +16,25 @@ lsblk -o NAME,SIZE,MODEL,LABEL "$DEV"
 read -rp "Erase $DEV and write $(basename "$ISO")? [y/N] " a; [[ "$a" == y ]]
 
 umount "$DEV"?* 2>/dev/null || true
-wipefs -aq "$DEV"
-dd if="$ISO" of="$DEV" bs=4M conv=fsync status=progress
-echo ',,L' | sfdisk --append "$DEV"
-partprobe "$DEV"; udevadm settle
-mapfile -t parts < <(lsblk -lnpo NAME "$DEV" | tail -n +2)
-mkfs.ext4 -q -F -L DOTFILES "${parts[2]}"
+if [[ -z "${SKIP_ISO:-}" ]]; then   # SKIP_ISO=1 refreshes the payload on a stick that is already written
+  wipefs -aq "$DEV"
+  dd if="$ISO" of="$DEV" bs=4M conv=fsync status=progress
+  echo ',,L' | sfdisk --append "$DEV"
+fi
+partprobe "$DEV" || true
+udevadm settle
+[[ "$DEV" =~ [0-9]$ ]] && sep=p || sep=""   # /dev/sda3 but /dev/nvme0n1p3
+efi="$DEV${sep}2" data="$DEV${sep}3"
+for _ in $(seq 20); do [[ -b "$data" ]] && break; sleep 0.5; done
+[[ -b "$efi" && -b "$data" ]] || { echo "expected $efi and $data to exist" >&2; exit 1; }
+umount "$efi" "$data" 2>/dev/null || true
+mkfs.ext4 -q -F -L DOTFILES "$data"
 
 mnt="$(mktemp -d)"
-mount "${parts[2]}" "$mnt"
+mount "$data" "$mnt"
 "$REPO/bootstrap/usb/payload.sh" "$mnt" "$SESSION"
 umount "$mnt"
-mount "${parts[1]}" "$mnt"
+mount "$efi" "$mnt"
 "$REPO/bootstrap/usb/payload.sh" --boot-entry "$mnt"
 sync; umount "$mnt"; rmdir "$mnt"
 echo "Done. Boot from $DEV and the installer starts by itself."
