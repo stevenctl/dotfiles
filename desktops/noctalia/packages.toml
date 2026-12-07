@@ -7,6 +7,16 @@ packages = [
   "wl-clipboard",
 
   "noctalia",                  # bar, launcher, notifications, lock, OSD, wallpaper
+
+  # what its volume, network and bluetooth controls talk to
+  "pipewire",
+  "pipewire-alsa",
+  "pipewire-jack",
+  "pipewire-pulse",
+  "wireplumber",
+  "networkmanager",
+  "bluez",
+  "bluez-utils",
   "upower",
 
   # login screen; configured by system.sh

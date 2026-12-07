@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
-# Test the whole install in a throwaway UEFI VM. Nothing here touches real disks.
+# Test the setup in a throwaway UEFI VM. Nothing here touches real disks.
 #
-#   vm.sh install            unattended archinstall onto a fresh virtual disk
+# Unattended, on plain Arch:
+#   vm.sh all                install -> start -> bootstrap -> reboot
+#   vm.sh install            archinstall (bootstrap/vm/archinstall.json) onto a fresh virtual disk
+#
+# By hand, for any installer ISO (EndeavourOS):
+#   vm.sh iso <file.iso>     fresh disk, boot the ISO in a window; install as user $VM_USER
+#   vm.sh start --gui        boot the installed disk in a window
+#   vm.sh enable-ssh         prints one command to paste in the VM so the rest can drive it
+#
+# Either way:
 #   vm.sh start [--gui]      boot the installed disk (headless unless --gui)
 #   vm.sh bootstrap [host]   copy this working tree in and run bootstrap.sh (default host: vm)
 #   vm.sh ssh [cmd...]       shell / command in the running VM
 #   vm.sh screenshot <png>   capture the VM's screen
 #   vm.sh type <text>        type text into the VM;  vm.sh key <qemu-key>  (e.g. ret, meta_l-ret)
 #   vm.sh stop               power off
-#   vm.sh all                install → start → bootstrap → reboot
 #
-# The VM user is $VM_USER with password "arch". State lives in $VM_DIR.
+# The unattended VM user is $VM_USER with password "arch". State lives in $VM_DIR.
 # Needs qemu + OVMF: `pacman -S qemu-desktop edk2-ovmf`, or nix (used automatically).
 set -euo pipefail
 
@@ -112,7 +120,7 @@ cmd_install() {
 
   # The repo's archinstall config, plus what only the VM needs: a disk layout,
   # throwaway credentials, and ssh access for the test driver.
-  python3 - "$REPO/bootstrap/user_configuration.json" "$www" "$VM_USER" "$(cat "$VM_DIR/id_ed25519.pub")" <<'EOF'
+  python3 - "$REPO/bootstrap/vm/archinstall.json" "$www" "$VM_USER" "$(cat "$VM_DIR/id_ed25519.pub")" <<'EOF'
 import json, sys, uuid
 base, www, user, pubkey = sys.argv[1:]
 cfg = json.load(open(base))
@@ -170,6 +178,41 @@ EOF
   echo "installed"
 }
 
+cmd_iso() { # boot an installer ISO in a window, with a fresh disk to install to
+  local iso="${1:?usage: vm.sh iso <file.iso>}"
+  running && { echo "VM is running; vm.sh stop first" >&2; exit 1; }
+  qemu_base
+  [[ -f "$VM_DIR/id_ed25519" ]] || ssh-keygen -q -t ed25519 -N '' -f "$VM_DIR/id_ed25519"
+  rm -f "$DISK"
+  "$QEMU_IMG" create -q -f qcow2 "$DISK" 40G
+  cp "$OVMF_VARS" "$VM_DIR/OVMF_VARS.fd"; chmod u+w "$VM_DIR/OVMF_VARS.fd"
+  echo "Install to the only disk, creating user '$VM_USER'. Close the window when it is done."
+  "$QEMU" "${QEMU_ARGS[@]}" -device virtio-vga-gl -display gtk,gl=on -device qemu-xhci -device usb-tablet \
+    -cdrom "$iso" -boot d
+}
+
+cmd_enable_ssh() { # the installed system has no sshd or key yet; serve a script that adds them
+  local www="$VM_DIR/www"; mkdir -p "$www"
+  {
+    echo '#!/bin/bash'
+    echo 'set -e'
+    echo 'sudo pacman -S --needed --noconfirm openssh'
+    echo 'install -d -m 700 ~/.ssh'
+    echo "echo '$(cat "$VM_DIR/id_ed25519.pub")' >> ~/.ssh/authorized_keys"
+    echo 'echo "$USER ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/99-vm-nopasswd >/dev/null'
+    echo 'sudo systemctl enable --now sshd'
+    echo 'echo "ssh ready"'
+  } > "$www/ssh.sh"
+  python3 -m http.server -d "$www" -b 127.0.0.1 "$HTTP_PORT" >/dev/null 2>&1 &
+  local http=$!
+  trap "kill $http 2>/dev/null" EXIT
+  echo "In a terminal inside the VM, run:"
+  echo "    curl -fsS http://10.0.2.2:$HTTP_PORT/ssh.sh | bash"
+  echo "waiting for ssh..."
+  for _ in $(seq 300); do vm_ssh true 2>/dev/null && { echo "ssh is up"; return; }; sleep 2; done
+  echo "gave up waiting" >&2; return 1
+}
+
 cmd_start() {
   running && { echo "already running"; return; }
   [[ -f "$DISK" ]] || { echo "no disk; run vm.sh install" >&2; exit 1; }
@@ -201,6 +244,8 @@ cmd_bootstrap() {
 
 case "${1:-}" in
   install) cmd_install ;;
+  iso) shift; cmd_iso "$@" ;;
+  enable-ssh) cmd_enable_ssh ;;
   start) shift; cmd_start "$@" ;;
   stop) cmd_stop ;;
   bootstrap) shift; cmd_bootstrap "$@" ;;

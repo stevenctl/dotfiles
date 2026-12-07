@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# First-boot setup for a fresh Arch install. Run as your user (not root):
+# First-boot setup for a fresh Arch-based install. Run as your user (not root):
 #
 #   curl -fsSL https://raw.githubusercontent.com/stevenctl/dotfiles/master/bootstrap/bootstrap.sh | bash -s -- <host>
 #
-# <host> is a directory in hosts/ (thinkpad, desktop, vm). Safe to re-run.
+# <host> is a directory in hosts/ (thinkpad, desktop, vm; `other` for a machine
+# without one). Works on plain Arch and on EndeavourOS. Safe to re-run.
 set -euo pipefail
 
 HOST="${1:?usage: bootstrap.sh <host>}"
@@ -32,14 +33,13 @@ command -v metapac >/dev/null || paru -S --needed --noconfirm metapac
 
 [[ -d "$DIR" ]] || git clone --branch "$BRANCH" "$REPO" "$DIR"
 
-"$DIR/install" "$HOST"
-metapac sync --no-confirm
+METAPAC_FLAGS=--no-confirm "$DIR/sync" all "$HOST"
 
 while read -r layer; do
   if [[ -x "$DIR/$layer/system.sh" ]]; then
     echo "==> $layer/system.sh"
     sudo "$DIR/$layer/system.sh"
   fi
-done < <("$DIR/install" --layers "$HOST")
+done < <("$DIR/sync" layers "$HOST")
 
 echo "Done. Reboot to land in the desktop."

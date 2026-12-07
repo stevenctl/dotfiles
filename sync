@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Apply this repo to the machine.
+#
+#   ./sync config   [host]   symlink config files (dotbot)
+#   ./sync software [host]   install packages (metapac)
+#   ./sync all      [host]   both
+#   ./sync layers   [host]   only print the layers that would be applied
+#
+# A layer is any directory here that holds one of the files below. Every
+# machine gets all of them, plus its own directory in hosts/ (hardware
+# packages and fixes; `other` if it has none). A layer may contain:
+#   links.yaml     dotbot config (symlinks only)
+#   packages.toml  metapac group file (linked into ~/.config/metapac/groups)
+#   system.sh      root-owned config; run by bootstrap/bootstrap.sh, not here
+#
+# The host is remembered in ~/.config/dotfiles/host after the first run.
+set -euo pipefail
+
+BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$BASEDIR"
+
+usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+what="${1:-}"
+case "$what" in all|software|config|layers) ;; *) usage ;; esac
+
+state="${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/host"
+host="${2:-$(cat "$state" 2>/dev/null || true)}"
+if [[ -z "$host" || ! -d "hosts/$host" ]]; then
+  echo "${host:+unknown host '$host'; }give one of: $(ls hosts | tr '\n' ' ')" >&2
+  exit 1
+fi
+
+mapfile -t layers < <(
+  find . -mindepth 2 -maxdepth 3 \( -name links.yaml -o -name packages.toml -o -name system.sh \) \
+       -not -path './hosts/*' -not -path './dotbot/*' -not -path './.git/*' -printf '%h\n' |
+    sed 's|^\./||' | sort -u
+)
+layers+=("hosts/$host")
+if [[ "$what" == layers ]]; then printf '%s\n' "${layers[@]}"; exit 0; fi
+
+mkdir -p "$(dirname "$state")"
+echo "$host" > "$state"
+
+if [[ "$what" == all || "$what" == config ]]; then
+  git submodule update --init --recursive dotbot
+  for layer in "${layers[@]}"; do
+    [[ -f "$layer/links.yaml" ]] || continue
+    echo "==> $layer"
+    dotbot/bin/dotbot -d "$BASEDIR" -c "$layer/links.yaml"
+  done
+fi
+
+if [[ "$what" == all || "$what" == software ]]; then
+  # metapac installs whatever the group files in this directory list, so drop
+  # links left over from layers that no longer exist before adding ours.
+  groups="${XDG_CONFIG_HOME:-$HOME/.config}/metapac/groups"
+  mkdir -p "$groups"
+  find "$groups" -maxdepth 1 -type l -lname "$BASEDIR/*" -delete
+  for layer in "${layers[@]}"; do
+    [[ -f "$layer/packages.toml" ]] || continue
+    ln -sfn "$BASEDIR/$layer/packages.toml" "$groups/${layer//\//-}.toml"
+  done
+  # shellcheck disable=SC2086
+  metapac sync ${METAPAC_FLAGS:-}
+fi

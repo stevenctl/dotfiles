@@ -1,5 +1,5 @@
-# Group files are symlinked into ~/.config/metapac/groups by ./install, one per
-# layer listed in hosts/<host>/layers, so every group file present is used.
+# Group files are symlinked into ~/.config/metapac/groups by ./sync, one per
+# layer, so every group file present there is used.
 enabled_backends = ["arch"]
 hostname_groups_enabled = false
 
