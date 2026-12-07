@@ -8,6 +8,7 @@ packages = [
   "linux-firmware",
   "mkinitcpio",
   "sudo",
+  "vim",             # an editor before nvim is set up
   "efibootmgr",      # systemd-boot
   "zram-generator",  # swap
 

@@ -21,7 +21,7 @@
   },
   "network_config": { "type": "nm" },
   "ntp": true,
-  "packages": ["git", "base-devel"],
+  "packages": ["git", "base-devel", "vim"],
   "pacman_config": { "color": true, "parallel_downloads": 10 },
   "profile_config": {
     "profile": { "main": "Minimal", "details": [] }
