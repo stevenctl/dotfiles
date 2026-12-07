@@ -41,12 +41,14 @@ if [[ "$what" == layers ]]; then printf '%s\n' "${layers[@]}"; exit 0; fi
 mkdir -p "$(dirname "$state")"
 echo "$host" > "$state"
 
+failed=()
 if [[ "$what" == all || "$what" == config ]]; then
   git submodule update --init --recursive dotbot
   for layer in "${layers[@]}"; do
     [[ -f "$layer/links.yaml" ]] || continue
     echo "==> $layer"
-    dotbot/bin/dotbot -d "$BASEDIR" -c "$layer/links.yaml"
+    # keep going: one file that is in the way should not stop everything else
+    dotbot/bin/dotbot -d "$BASEDIR" -c "$layer/links.yaml" || failed+=("$layer")
   done
 fi
 
@@ -62,4 +64,11 @@ if [[ "$what" == all || "$what" == software ]]; then
   done
   # shellcheck disable=SC2086
   metapac sync ${METAPAC_FLAGS:-}
+fi
+
+if (( ${#failed[@]} )); then
+  echo >&2
+  echo "some links were not made (see above) in: ${failed[*]}" >&2
+  echo "usually an existing file is in the way; move it aside and run ./sync config" >&2
+  exit 3
 fi

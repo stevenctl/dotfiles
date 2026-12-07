@@ -33,7 +33,8 @@ command -v metapac >/dev/null || paru -S --needed --noconfirm metapac
 
 [[ -d "$DIR" ]] || git clone --branch "$BRANCH" "$REPO" "$DIR"
 
-METAPAC_FLAGS=--no-confirm "$DIR/sync" all "$HOST"
+links_ok=1
+METAPAC_FLAGS=--no-confirm "$DIR/sync" all "$HOST" || { [[ $? -eq 3 ]] && links_ok=0 || exit 1; }
 
 while read -r layer; do
   if [[ -x "$DIR/$layer/system.sh" ]]; then
@@ -42,4 +43,5 @@ while read -r layer; do
   fi
 done < <("$DIR/sync" layers "$HOST")
 
+(( links_ok )) || echo "Some config files were not linked; scroll up, fix, then run: $DIR/sync config"
 echo "Done. Reboot to land in the desktop."
