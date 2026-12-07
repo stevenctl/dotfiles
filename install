@@ -3,11 +3,13 @@
 #
 #   ./install [host]
 #
-# A host is a directory in hosts/ whose `layers` file lists the layer
-# directories to apply, in order. Each layer may contain:
+# Every machine gets the layers listed in ./layers, then its own directory in
+# hosts/ (hardware packages and fixes). Each layer may contain:
 #   links.yaml     dotbot config (symlinks only)
 #   packages.toml  metapac group file (linked into ~/.config/metapac/groups)
 #   system.sh      root-owned config; run by bootstrap/bootstrap.sh, not here
+#
+#   ./install --layers [host]   only print the layers that would be applied
 #
 # The host is remembered in ~/.config/dotfiles/host after the first run.
 set -euo pipefail
@@ -15,27 +17,40 @@ set -euo pipefail
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$BASEDIR"
 
+list_only=0
+[[ "${1:-}" == --layers ]] && { list_only=1; shift; }
+
 state="${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/host"
 host="${1:-$(cat "$state" 2>/dev/null || hostname)}"
-if [[ ! -f "hosts/$host/layers" ]]; then
+if [[ ! -d "hosts/$host" ]]; then
   echo "unknown host '$host'; pick one of: $(ls hosts | tr '\n' ' ')" >&2
   exit 1
 fi
+
+# hosts/<name>/skip (optional) names shared layers this machine leaves out.
+layers=()
+while read -r layer; do
+  [[ -z "$layer" || "$layer" == \#* ]] && continue
+  grep -qxF "$layer" "hosts/$host/skip" 2>/dev/null && continue
+  layers+=("$layer")
+done < layers
+layers+=("hosts/$host")
+if (( list_only )); then printf '%s\n' "${layers[@]}"; exit 0; fi
+
 mkdir -p "$(dirname "$state")"
 echo "$host" > "$state"
 
 git submodule update --init --recursive dotbot
 
 # metapac reads every group file in this directory, so drop links left over
-# from layers this host no longer uses.
+# from layers that no longer apply.
 groups="${XDG_CONFIG_HOME:-$HOME/.config}/metapac/groups"
 mkdir -p "$groups"
 find "$groups" -maxdepth 1 -type l -lname "$BASEDIR/*" -delete
 
-while read -r layer; do
-  [[ -z "$layer" || "$layer" == \#* ]] && continue
+for layer in "${layers[@]}"; do
   if [[ ! -d "$layer" ]]; then
-    echo "hosts/$host/layers: no such layer '$layer'" >&2
+    echo "layers: no such layer '$layer'" >&2
     exit 1
   fi
   echo "==> $layer"
@@ -45,4 +60,4 @@ while read -r layer; do
   if [[ -f "$layer/links.yaml" ]]; then
     dotbot/bin/dotbot -d "$BASEDIR" -c "$layer/links.yaml"
   fi
-done < "hosts/$host/layers"
+done

@@ -36,11 +36,10 @@ command -v metapac >/dev/null || paru -S --needed --noconfirm metapac
 metapac sync --no-confirm
 
 while read -r layer; do
-  [[ -z "$layer" || "$layer" == \#* ]] && continue
   if [[ -x "$DIR/$layer/system.sh" ]]; then
     echo "==> $layer/system.sh"
     sudo "$DIR/$layer/system.sh"
   fi
-done < "$DIR/hosts/$HOST/layers"
+done < <("$DIR/install" --layers "$HOST")
 
 echo "Done. Reboot to land in the desktop."

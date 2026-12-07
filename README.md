@@ -15,7 +15,7 @@ dev/         flutter/ (Android + Flutter toolchain deps and SDK setup script)
 games/       steam
 desktops/    mango/ (compositor), noctalia/ (shell);
              i3/ (X11 fallback, not yet updated)
-hosts/       thinkpad/, desktop/, vm/ : hardware packages and the list of layers
+hosts/       thinkpad/, desktop/, vm/ : hardware packages and fixes for one machine
 bootstrap/   archinstall config, first-boot script, VM test harness
 ```
 
@@ -27,7 +27,7 @@ A layer is a directory with any of:
 | `packages.toml` | [metapac](https://github.com/ripytide/metapac) group file         |
 | `system.sh`     | root-owned config (`/etc`), run with sudo by `bootstrap.sh`       |
 
-A host is `hosts/<name>/layers`: the layers to apply, one per line.
+Every machine gets the layers in `./layers`, then its own `hosts/<name>` directory.
 
 ## New machine
 

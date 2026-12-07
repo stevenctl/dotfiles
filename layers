@@ -1,0 +1,8 @@
+# Applied on every machine, in this order, followed by hosts/<name>.
+base
+core
+nvim
+desktops/mango
+desktops/noctalia
+dev/flutter
+games

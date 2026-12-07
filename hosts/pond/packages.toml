@@ -1,5 +1,5 @@
 # The ThinkPad while it still runs Pond: dotfiles on top of Pond's own base,
-# kernel, bootloader and display manager. No base layer, so never run
+# kernel, bootloader and display manager. hosts/pond/skip leaves out the base layer, so never run
 # `metapac clean` here.
 [arch]
 packages = [

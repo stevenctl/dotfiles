@@ -43,7 +43,7 @@ while ! online; do
 done
 
 # ── which machine ────────────────────────────────────────────────────────────
-items=(); for h in "$REPO"/hosts/*/; do h="$(basename "$h")"; items+=("$h" "$(grep -cv '^$' "$REPO/hosts/$h/layers") layers"); done
+items=(); for h in "$REPO"/hosts/*/; do h="$(basename "$h")"; items+=("$h" ""); done
 HOST="$(menu "Which machine is this?" "${items[@]}")" || die "cancelled"
 
 # ── which disk ───────────────────────────────────────────────────────────────
@@ -79,7 +79,7 @@ summary="This will ERASE EVERYTHING on:
 
 $(lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL "/dev/$DISK")
 
-and install Arch for user '$USERNAME' as host '$HOSTNAME_' (layers: $HOST)."
+and install Arch for user '$USERNAME' as host '$HOSTNAME_' (machine: $HOST)."
 has_windows "$DISK" && summary+="
 
 !! This disk contains a Windows (NTFS/BitLocker) partition. It will be destroyed. !!"
