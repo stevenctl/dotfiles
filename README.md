@@ -67,8 +67,8 @@ metapac clean      # remove packages no longer listed (asks first)
 
 - Compositor: log out (`Mod+Shift+E`) and pick **Niri** or **Mango** at the login
   screen. Both use the same keys where they overlap; MangoWM adds `Mod+E`
-  (cycle scrolling / dwindle / master / grid), `Mod+S` (monocle) and a built-in
-  scratchpad.
+  (cycle fair / master left / master right / scrolling), `Mod+Shift+S` (layout
+  menu) and a built-in scratchpad.
 - Shell: `desktop-shell use dux` or `desktop-shell use noctalia` swaps the bar,
   launcher and lock screen on the spot and remembers the choice.
 
