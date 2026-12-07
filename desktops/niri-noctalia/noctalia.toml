@@ -30,3 +30,11 @@ stat = "gpu_temp"
 [widget.ram]
 type = "sysmon"
 stat = "ram_used"
+
+# Like i3: only workspaces with windows (plus the current one) are listed, and
+# labels are the workspace names the keybinds use, not list positions.
+[widget.workspaces]
+type = "workspaces"
+hide_when_empty = true
+label_source = "name"
+max_label_chars = 2
