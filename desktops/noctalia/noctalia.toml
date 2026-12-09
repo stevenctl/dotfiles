@@ -26,7 +26,7 @@ source = "wallpaper"
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["kitty", "ghostty", "gtk3", "gtk4", "mango"]
+builtin_ids = ["kitty", "ghostty", "gtk3", "gtk4", "mango", "btop"]
 
 [bar.main]
 position = "top"
@@ -77,3 +77,12 @@ output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/highlight.svg"
 input_path  = "templates/fcitx5/theme.conf"
 output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/theme.conf"
 post_hook   = "fcitx5-remote -r"
+
+# Neovim follows the palette as the "noctalia" colorscheme (picked in
+# nvim/config/lua/user/colors.lua). Rendered into nvim's data dir, which is on
+# its runtimepath, so nothing generated lands in this repo. Running instances
+# reload on SIGUSR1.
+[theme.templates.user.nvim]
+input_path  = "templates/nvim/noctalia.lua"
+output_path = "$XDG_DATA_HOME/nvim/site/colors/noctalia.lua"
+post_hook   = "pkill -USR1 -x nvim || true"
