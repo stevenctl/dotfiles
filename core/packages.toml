@@ -3,7 +3,6 @@
 packages = [
   "paru-bin",   # AUR helper; metapac drives it
   "metapac",
-  "linux-lts",  # fallback kernel: pick it in the boot menu if a new kernel misbehaves
 
   "base-devel",
   "git",

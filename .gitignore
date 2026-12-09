@@ -1,3 +1,7 @@
 *.deb
 *.tar.gz
 venv/
+
+# secrets / machine-local files, wherever the layout puts them
+*api_key.lua
+*.local.zsh

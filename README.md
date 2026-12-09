@@ -21,10 +21,7 @@ There are 3 main components:
 
 ## Layout
 
-The config is separated into layers. When installing, every layer is applied,
-plus the one directory in `hosts/` for the machine.
-
-A layer is a directory with any of:
+The config is separated into layers. A layer is a directory with any of:
 
 | file            | what it is                                                        |
 | --------------- | ----------------------------------------------------------------- |
@@ -32,6 +29,20 @@ A layer is a directory with any of:
 | `packages.toml` | [metapac](https://github.com/ripytide/metapac) group file         |
 | `system.sh`     | root-owned config (`/etc`), run with sudo by `bootstrap.sh`       |
 
+`./sync` applies every layer that matches the machine:
+
+| layer                          | goes to                    | e.g.                                    |
+| ------------------------------ | -------------------------- | --------------------------------------- |
+| `core/`                        | every machine              | shell, terminal, languages, docker, k8s |
+| `nvim/`, `desktops/*`, `dev/*` | every machine              | editor, Mango, Noctalia, i3, Flutter    |
+| `distros/<distro>/`            | one distro                 | kernel (`linux-lts` vs `linuxNN`)       |
+| `hosts/<host>/`                | one machine                | GPU, microcode, laptop power            |
+| `hosts/<host>/<distro>/`       | one machine on one distro  | NVIDIA driver                           |
+
+The distro (`arch` or `manjaro`) is detected via /etc/os-release `ID` field.
+
+The host is saved after running `./sync all <host>` for the first time, future
+runs can just be `./sync <all|config|software>`.
 
 ## New Machine
 
@@ -67,4 +78,3 @@ metapac unmanaged  # list what is installed but not in any packages.toml
 `bootstrap/vm/vm.sh all` runs the whole thing (unattended archinstall, then
 `bootstrap.sh vm` against the current working tree) in a QEMU/KVM UEFI VM.
 See the header of that script for the other subcommands.
-

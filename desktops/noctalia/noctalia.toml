@@ -86,3 +86,10 @@ post_hook   = "fcitx5-remote -r"
 input_path  = "templates/nvim/noctalia.lua"
 output_path = "$XDG_DATA_HOME/nvim/site/colors/noctalia.lua"
 post_hook   = "pkill -USR1 -x nvim || true"
+
+# Claude Code follows the palette too: pick "Noctalia" once in its /theme
+# picker. The template is Noctalia's community "claude-code" one, kept here so
+# nothing is downloaded at runtime.
+[theme.templates.user.claude-code]
+input_path  = "templates/claude-code/noctalia.json"
+output_path_dynamic = 'printf "%s\n" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/themes/noctalia.json"'

@@ -1,0 +1,5 @@
+# Arch and EndeavourOS only: packages Manjaro does not have under these names.
+[arch]
+packages = [
+  "linux-lts",  # fallback kernel: pick it in the boot menu if a new kernel misbehaves
+]

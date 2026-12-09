@@ -7,6 +7,7 @@
 #   desktop-shell <action> [arg]   launcher control settings bar lock
 #                                  volume-up volume-down volume-mute
 #                                  brightness-up brightness-down wallpaper <file>
+#                                  wallpapers (the wallpaper picker)
 #   desktop-shell pick [prompt]    choose one line from stdin, dmenu-style
 set -euo pipefail
 n() { exec noctalia msg "$@"; }
@@ -25,5 +26,6 @@ case "$cmd" in
   brightness-up)   n brightness-up ;;
   brightness-down) n brightness-down ;;
   wallpaper)       n wallpaper-set "$1" ;;
+  wallpapers)      n panel-toggle wallpaper ;;
   *) echo "desktop-shell: unknown action '$cmd'" >&2; exit 2 ;;
 esac

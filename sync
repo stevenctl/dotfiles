@@ -7,8 +7,12 @@
 #   ./sync layers   [host]   only print the layers that would be applied
 #
 # A layer is any directory here that holds one of the files below. Every
-# machine gets all of them, plus its own directory in hosts/ (hardware
-# packages and fixes; `other` if it has none). A layer may contain:
+# machine gets all of them, plus the ones that match it:
+#   distros/<distro>         packages that only one distro has (kernels)
+#   hosts/<host>             hardware packages and fixes (`other` if it has none)
+#   hosts/<host>/<distro>    hardware packages that differ by distro (GPU driver)
+# The distro is detected: `manjaro` on Manjaro, `arch` on anything else (Arch,
+# EndeavourOS). The distro directories are optional. A layer may contain:
 #   links.yaml     dotbot config (symlinks only)
 #   packages.toml  metapac group file (linked into ~/.config/metapac/groups)
 #   system.sh      root-owned config; run by bootstrap/bootstrap.sh, not here
@@ -30,12 +34,16 @@ if [[ -z "$host" || ! -d "hosts/$host" ]]; then
   exit 1
 fi
 
+distro="${DOTFILES_DISTRO:-$(. /etc/os-release 2>/dev/null; [[ "${ID:-}" == manjaro ]] && echo manjaro || echo arch)}"
+
 mapfile -t layers < <(
   find . -mindepth 2 -maxdepth 3 \( -name links.yaml -o -name packages.toml -o -name system.sh \) \
-       -not -path './hosts/*' -not -path './dotbot/*' -not -path './.git/*' -printf '%h\n' |
+       -not -path './hosts/*' -not -path './distros/*' -not -path './dotbot/*' -not -path './.git/*' -printf '%h\n' |
     sed 's|^\./||' | sort -u
 )
+[[ -d "distros/$distro" ]] && layers+=("distros/$distro")
 layers+=("hosts/$host")
+[[ -d "hosts/$host/$distro" ]] && layers+=("hosts/$host/$distro")
 if [[ "$what" == layers ]]; then printf '%s\n' "${layers[@]}"; exit 0; fi
 
 mkdir -p "$(dirname "$state")"

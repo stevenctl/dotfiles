@@ -1,0 +1,12 @@
+# Desktop on Arch/EndeavourOS: RTX 4070. On Manjaro, mhwd owns the kernel
+# module and driver instead, so there is no manjaro/ directory next to this.
+# lib32-* needs [multilib], which the archinstall config enables.
+[arch]
+packages = [
+  # dkms so the module is built for both linux and linux-lts
+  "nvidia-open-dkms",
+  "linux-headers",
+  "linux-lts-headers",
+  "nvidia-utils",
+  "lib32-nvidia-utils",  # Steam
+]
