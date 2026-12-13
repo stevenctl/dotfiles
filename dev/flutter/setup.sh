@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# Large downloads: Flutter (stable) into ~/flutter and the Android command-line
-# SDK into ~/Android/Sdk. Not run by bootstrap.sh. Safe to re-run: an existing
-# ~/flutter is upgraded to the latest stable.
+# Large download: the Android command-line SDK into ~/Android/Sdk, then point
+# Flutter (installed by ./sync software as flutter-bin) at it. Not run by
+# bootstrap.sh. Safe to re-run.
 set -euo pipefail
 
-if [[ -d ~/flutter ]]; then
-  ~/flutter/bin/flutter upgrade
-else
-  git clone --branch stable https://github.com/flutter/flutter.git ~/flutter
-fi
+command -v flutter >/dev/null || { echo "flutter not found; run ./sync software first" >&2; exit 1; }
 
 sdk="$HOME/Android/Sdk"
 if [[ ! -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]]; then
@@ -26,5 +22,5 @@ fi
 export ANDROID_HOME="$sdk"
 yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
 "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-~/flutter/bin/flutter config --android-sdk "$sdk"
-~/flutter/bin/flutter doctor
+flutter config --android-sdk "$sdk"
+flutter doctor
