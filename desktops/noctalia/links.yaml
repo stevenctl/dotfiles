@@ -7,6 +7,7 @@
 - link:
     ~/.config/noctalia/config.toml: desktops/noctalia/noctalia.toml
     ~/.config/noctalia/templates: desktops/noctalia/templates
+    ~/.local/share/noctalia/plugins/disk-temp: desktops/noctalia/plugins/disk-temp
     # "Set as Background" in file managers -> Noctalia
     ~/.local/bin/wallpaper-bridge: desktops/noctalia/bin/wallpaper-bridge
     ~/.local/bin/desktop-shell: desktops/noctalia/bin/desktop-shell

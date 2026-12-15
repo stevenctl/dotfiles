@@ -1,0 +1,11 @@
+id          = "landow/disk-temp"
+name        = "Disk Temp"
+version     = "1.0.0"
+plugin_api  = 3
+author      = "landow"
+icon        = "temperature"
+description = "Hottest drive temperature in the bar; every drive in the tooltip."
+
+[[widget]]
+id    = "disk-temp"
+entry = "widget.luau"

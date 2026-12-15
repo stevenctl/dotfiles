@@ -33,7 +33,7 @@ position = "top"
 margin_ends = 0   # full width; the default inset leaves too little room for the widgets
 start  = ["workspaces", "taskbar", "active_window"]
 center = ["clock"]
-end    = ["cpu", "cpu-temp", "gpu", "gpu-temp", "ram", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "session"]
+end    = ["cpu", "cpu-temp", "gpu", "gpu-temp", "ram", "disk", "disk-temp", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "session"]
 
 [widget.cpu]
 type = "sysmon"
@@ -54,6 +54,18 @@ stat = "gpu_temp"
 [widget.ram]
 type = "sysmon"
 stat = "ram_used"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+
+# Noctalia has no disk temperature stat; this is plugins/disk-temp in this repo.
+[widget.disk-temp]
+type = "landow/disk-temp:disk-temp"
+
+[plugins]
+enabled = ["landow/disk-temp"]
 
 # Like i3: only workspaces with windows (plus the current one) are listed, and
 # labels are the workspace names the keybinds use, not list positions.
