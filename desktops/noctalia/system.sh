@@ -4,7 +4,8 @@ set -euo pipefail
 
 # greetd is the login screen, unless the system already has a display manager
 # (a distro that ships sddm, say); that one can start the session just as well.
-dm="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)"
+# -e, not -f: -f prints the path even when there is no display manager at all.
+dm="$(readlink -e /etc/systemd/system/display-manager.service 2>/dev/null || true)"
 if [[ -n "$dm" && "$dm" != */greetd.service ]]; then
   echo "keeping existing display manager: $(basename "$dm")"
   exit 0
