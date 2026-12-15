@@ -11,7 +11,7 @@ end
 
 
 vim.api.nvim_create_autocmd("BufEnter", {
-	pattern = "",
+	pattern = "*",
 	callback = function()
 		if vim.bo.filetype == "Avante" then
 			vim.cmd("stopinsert")
