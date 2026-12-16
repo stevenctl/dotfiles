@@ -88,7 +88,8 @@ output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/highlight.svg"
 [theme.templates.user.fcitx5-theme]
 input_path  = "templates/fcitx5/theme.conf"
 output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia/theme.conf"
-post_hook   = "fcitx5-remote -r"
+# Not `fcitx5-remote -r`: that only reloads the global config, not the theme.
+post_hook   = "busctl --user --auto-start=no call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 ReloadAddonConfig s classicui || true"
 
 # Neovim follows the palette as the "noctalia" colorscheme (picked in
 # nvim/config/lua/user/colors.lua). Rendered into nvim's data dir, which is on
