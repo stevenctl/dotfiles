@@ -67,6 +67,7 @@ map.n("<leader>sh", ":split<cr>", "Split horizontal")
 -- git
 map.n("<leader>vj", "<cmd>lua require 'gitsigns'.next_hunk({navigation_message = false})<cr>", "")
 map.n("<leader>vk", "<cmd>lua require 'gitsigns'.prev_hunk({navigation_message = false})<cr>", "")
+map.n("<leader>vq", "<cmd>Gitsigns setqflist<cr>", "Git hunks to quickfix")
 map.n("<leader>vB", "<cmd>lua require 'gitsigns'.blame_line()<cr>", "Git blame")
 map.n("<leader>vh", "<cmd>lua require 'gitsigns'.preview_hunk()<cr>", "Git hunk")
 map.n("<leader>vr", "<cmd>lua require 'gitsigns'.reset_hunk()<cr>", "Git revert hunk")
