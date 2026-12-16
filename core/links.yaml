@@ -10,6 +10,7 @@
     ~/.config/kitty/kitty.conf: core/kitty/kitty.conf
     ~/.config/ghostty/config: core/ghostty/config
     ~/.config/chrome-flags.conf: core/chrome/chrome-flags.conf
+    ~/.claude/CLAUDE.md: core/claude/CLAUDE.md
     ~/.vimrc: core/vim/.vimrc
     ~/.ideavimrc: core/jetbrains/.ideavimrc
     ~/.config/environment.d/99-fcitx5.conf: core/fcitx5/environment.conf
