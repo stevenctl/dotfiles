@@ -1,0 +1,12 @@
+# Lunar Lake laptop (Arc 130V/140V).
+# No sof-firmware here: versions after 2025.05.1 stopped this machine from
+# booting, so it stays pinned with IgnorePkg in /etc/pacman.conf.
+[arch]
+packages = [
+  "mesa",
+  "vulkan-intel",
+  "lib32-mesa",
+  "lib32-vulkan-intel",  # Steam
+  "intel-media-driver",
+  "intel-ucode",
+]

@@ -1,0 +1,11 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+      force: false
+
+- link:
+    # replaces the empty placeholder the mango layer leaves
+    ~/.config/mango/host.conf:
+      path: hosts/aura/mango.conf
+      force: true

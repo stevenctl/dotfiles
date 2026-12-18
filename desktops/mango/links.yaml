@@ -16,3 +16,7 @@
     - command: '[ -f ~/.config/mango/noctalia.conf ] || touch ~/.config/mango/noctalia.conf'
       description: Placeholder for the generated MangoWM colours
       stderr: true
+    # the config sources this too; a host layer replaces it with its own settings
+    - command: '[ -e ~/.config/mango/host.conf ] || touch ~/.config/mango/host.conf'
+      description: Placeholder for per-host MangoWM settings
+      stderr: true
