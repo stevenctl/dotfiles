@@ -7,6 +7,10 @@ vim.opt.shiftwidth = 2
 vim.opt.undofile = true
 vim.opt.signcolumn = "yes:1"
 vim.opt.clipboard="unnamedplus"
+-- Over SSH, yank/paste through the local terminal (OSC 52)
+if vim.env.SSH_TTY then
+  vim.g.clipboard = "osc52"
+end
 vim.opt.conceallevel = 0
 vim.opt.wrap = false
 vim.opt.relativenumber = true
