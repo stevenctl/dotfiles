@@ -4,4 +4,6 @@ packages = [
   "xdg-desktop-portal-wlr",  # screen sharing
   "grim",                    # screenshots
   "slurp",
+  "flameshot",
+  "qt6-wayland",             # so flameshot runs native, not via Xwayland
 ]

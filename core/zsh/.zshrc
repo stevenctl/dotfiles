@@ -36,3 +36,7 @@ export PATH=/home/landow/.opencode/bin:$PATH
 export FLUTTER_SUPPRESS_ANALYTICS=true
 
 export PATH="$PATH:$HOME/.huse"
+
+# >>> Codex installer >>>
+export PATH="/home/landow/.local/bin:$PATH"
+# <<< Codex installer <<<
