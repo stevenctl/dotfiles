@@ -1,50 +1,33 @@
-local handlers = {
-	function(server_name) -- default handler (optional)
-		local capabilities = require('cmp_nvim_lsp').default_capabilities()
-		vim.lsp.config(server_name).setup {
-			capabilities = capabilities,
-		}
-	end,
-	["gopls"] = function()
-		local capabilities = require('cmp_nvim_lsp').default_capabilities()
-		vim.lsp.config("gopls").setup {
-			capabilities = capabilities,
-			settings = {
-				gopls = {
-					env = { GOFLAGS = "-tags=integ" },
-					usePlaceholders = true,
-					gofumpt = true,
-					codelenses = {
-						generate = false,
-						gc_details = true,
-						test = true,
-						tidy = true,
-					},
+local function configure_servers()
+	vim.lsp.config("*", { capabilities = require('cmp_nvim_lsp').default_capabilities() })
+
+	vim.lsp.config("gopls", {
+		settings = {
+			gopls = {
+				env = { GOFLAGS = "-tags=integ" },
+				usePlaceholders = true,
+				gofumpt = true,
+				codelenses = {
+					generate = false,
+					gc_details = true,
+					test = true,
+					tidy = true,
 				},
 			},
-		}
-	end,
-	["rust_analyzer"] = function()
-		local capabilities = require('cmp_nvim_lsp').default_capabilities()
-		vim.lsp.config("rust_analyzer").setup {
-			capabilities = capabilities,
-			settings = {
-				["rust-analyzer"] = {
-					cargo = {
-						-- Use a separate target dir so rust-analyzer's checks/builds
-						-- don't fight the build lock with terminal `cargo build`.
-						-- Avoids recompiling proc-macros/build-scripts on every open.
-						targetDir = true,
-						buildScripts = { enable = true },
-					},
-					procMacro = { enable = true },
-					-- checkOnSave defaults to true (compiler diagnostics on save).
-					-- Set to false here if save-time `cargo check` is still too heavy.
-				},
+		},
+	})
+
+	vim.lsp.config("rust_analyzer", {
+		settings = {
+			["rust-analyzer"] = {
+				-- Separate target dir, so checks don't fight terminal `cargo build` for the lock.
+				cargo = { targetDir = true },
+				-- Analyze on demand instead of indexing everything on startup.
+				cachePriming = { enable = false },
 			},
-		}
-	end
-}
+		},
+	})
+end
 
 local navbuddy =
 {
@@ -90,10 +73,10 @@ return flatten_plugin_list {
 
 	{ "folke/lazydev.nvim",                config = true,                 priority = 1000, },
 	{ "williamboman/mason.nvim",           config = true },
-	{ "williamboman/mason-lspconfig.nvim", opts = { handlers = handlers } },
+	-- Servers are opt-in: `:lsp enable <name>`
+	{ "williamboman/mason-lspconfig.nvim", opts = { automatic_enable = false } },
 	{ "neovim/nvim-lspconfig", dependencies = { navbuddy }, config = function()
-		local capabilities = require('cmp_nvim_lsp').default_capabilities()
-		vim.lsp.config("gdscript", { capabilities = capabilities })
+		configure_servers()
 		vim.lsp.enable("gdscript")
 		-- Auto-start server pipe when opening Neovim inside a Godot project
 		local gdproject = io.open(vim.fn.getcwd() .. "/project.godot", "r")

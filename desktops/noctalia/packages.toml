@@ -3,6 +3,7 @@ packages = [
   "xdg-desktop-portal-gnome",  # "Set as Background" from file managers
   "xdg-desktop-portal-gtk",
   "nautilus",                  # file browser
+  "packet",                    # AUR; Quick Share with Android phones
   "gnome-keyring",             # Secret Service, used by Noctalia and Chrome
   "wl-clipboard",
 

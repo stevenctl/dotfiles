@@ -55,6 +55,8 @@ packages = [
   "istio",  # istioctl
   # cloud-provider-kind is not packaged: go install sigs.k8s.io/cloud-provider-kind@latest
 
+  "supabase-bin",  # AUR; the plain `supabase` package lags behind
+
   # Chinese input (fcitx5-im is a pacman group, which metapac cannot track)
   "fcitx5",
   "fcitx5-configtool",
